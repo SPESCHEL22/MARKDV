@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEWL Marketing Plan — Section 2: Brand Architecture</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:    #1B2A4A;
+    --teal:    #2E8B8B;
+    --gold:    #B8973A;
+    --cream:   #FAF6ED;
+    --linen:   #F0EBE0;
+    --mid:     #7A7268;
+    --dark:    #1A1A1A;
+
+    --bl:      #083054;
+    --bl-acc:  #F4BB41;
+    --bl-bg:   #EBF0F7;
+
+    --fv:      #1F2D2D;
+    --fv-acc:  #8FC4BD;
+    --fv-bg:   #E8F2EE;
+
+    --db:      #0D0D0D;
+    --db-acc:  #D4982A;
+    --db-olive:#59551D;
+    --db-sage: #B9BEBF;
+    --db-bg:   #F7F6EC;
+
+    --nf:      #1A1410;
+    --nf-acc:  #B8956A;
+    --nf-bg:   #F2EDE4;
+
+    --lwe:     #1E3A2F;
+    --lwe-acc: #B8973A;
+    --lwe-bg:  #EAF2ED;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--navy);
+    padding: 56px 72px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(135deg, transparent 40%, rgba(184,151,58,0.07) 100%);
+    pointer-events: none;
+  }
+
+  .header-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 46px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    max-width: 650px;
+  }
+
+  .header-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--gold);
+    margin-bottom: 28px;
+  }
+
+  .header-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    font-weight: 300;
+    max-width: 560px;
+    line-height: 1.7;
+  }
+
+  /* ── BRAND STRIP ── */
+  .brand-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .brand-chip {
+    padding: 14px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-right: 1px solid rgba(255,255,255,0.06);
+  }
+  .brand-chip:last-child { border-right: none; }
+
+  .brand-chip-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.55;
+  }
+
+  .brand-chip-nick {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .brand-chip-pass {
+    font-size: 10px;
+    opacity: 0.5;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── BODY ── */
+  .body {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 64px 72px;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--teal);
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    white-space: nowrap;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .section-desc {
+    font-size: 13px;
+    color: var(--mid);
+    font-style: italic;
+    margin-bottom: 32px;
+    line-height: 1.7;
+    max-width: 800px;
+  }
+
+  /* ── FLYWHEEL STRIP ── */
+  .flywheel {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    margin-bottom: 48px;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--linen);
+  }
+
+  .fw-step {
+    padding: 18px 16px 16px;
+    background: #fff;
+    border-right: 1px solid var(--linen);
+    position: relative;
+  }
+  .fw-step:last-child { border-right: none; }
+
+  .fw-step::after {
+    content: '→';
+    position: absolute;
+    right: -9px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: var(--teal);
+    font-weight: 600;
+    z-index: 2;
+    background: #fff;
+    padding: 0 2px;
+  }
+  .fw-step:last-child::after { display: none; }
+
+  .fw-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .fw-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .fw-desc {
+    font-size: 11px;
+    color: var(--mid);
+    line-height: 1.5;
+  }
+
+  /* ── ROLES TABLE ── */
+  .roles-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 48px;
+    font-size: 13px;
+  }
+
+  .roles-table thead tr {
+    background: var(--navy);
+  }
+
+  .roles-table thead th {
+    padding: 10px 14px;
+    text-align: left;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    font-weight: 400;
+  }
+
+  .roles-table tbody tr:nth-child(even) {
+    background: rgba(240,235,224,0.4);
+  }
+
+  .roles-table tbody td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--linen);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .brand-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 7px;
+    vertical-align: middle;
+    flex-shrink: 0;
+  }
+
+  .brand-name-cell {
+    font-weight: 600;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+
+  .brand-nick {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--mid);
+    margin-top: 2px;
+    letter-spacing: 0.05em;
+  }
+
+  .quick-rule-cell {
+    font-style: italic;
+    color: var(--mid);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  /* ── BRAND BLOCK ── */
+  .brand-block {
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 48px;
+    border: 1px solid var(--linen);
+  }
+
+  .brand-block-header {
+    padding: 28px 32px 24px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .brand-block-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 6px;
+  }
+
+  .brand-block-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+
+  .brand-block-position {
+    font-size: 13px;
+    opacity: 0.75;
+    max-width: 520px;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .brand-block-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  .brand-block-body {
+    padding: 28px 32px;
+  }
+
+  .brand-block-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+
+  .brand-block-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  .block-card {
+    padding: 16px 18px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.65);
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .block-card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    opacity: 0.55;
+  }
+
+  .block-card-content {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--dark);
+  }
+
+  .block-card-content strong {
+    font-weight: 600;
+  }
+
+  /* ── STORY BLOCK ── */
+  .story-block {
+    padding: 18px 20px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.5);
+    border-left: 3px solid;
+    margin-bottom: 24px;
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--dark);
+  }
+
+  /* ── SPOKES ── */
+  .spokes-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .spoke {
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── DO/DON'T ── */
+  .do-dont {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .do-col, .dont-col {
+    padding: 14px 16px;
+    border-radius: 4px;
+  }
+
+  .do-col {
+    background: rgba(46,139,139,0.06);
+    border: 1px solid rgba(46,139,139,0.15);
+  }
+
+  .dont-col {
+    background: rgba(139,60,46,0.06);
+    border: 1px solid rgba(139,60,46,0.12);
+  }
+
+  .do-dont-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .do-col .do-dont-label { color: #1E6B6B; }
+  .dont-col .do-dont-label { color: #8B3C2E; }
+
+  .do-dont-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .do-dont-list li {
+    font-size: 12px;
+    padding: 3px 0;
+    line-height: 1.5;
+    color: var(--dark);
+    padding-left: 14px;
+    position: relative;
+  }
+
+  .do-col .do-dont-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #1E6B6B;
+    font-weight: 600;
+    font-size: 11px;
+  }
+
+  .dont-col .do-dont-list li::before {
+    content: '✕';
+    position: absolute;
+    left: 0;
+    color: #8B3C2E;
+    font-weight: 600;
+    font-size: 11px;
+  }
+
+  /* ── QUICK RULE CALLOUT ── */
+  .quick-rule-callout {
+    padding: 16px 20px;
+    border-radius: 4px;
+    margin-top: 4px;
+  }
+
+  .quick-rule-callout-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    opacity: 0.6;
+  }
+
+  .quick-rule-callout-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  /* ── VOICE BLOCK ── */
+  .voice-examples {
+    margin-bottom: 24px;
+  }
+
+  .voice-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 10px;
+  }
+
+  .voice-example {
+    font-size: 12px;
+    font-style: italic;
+    color: var(--mid);
+    padding: 6px 12px;
+    border-left: 2px solid var(--linen);
+    margin-bottom: 6px;
+    line-height: 1.5;
+  }
+
+  /* ── CERTIFICATION TAGS ── */
+  .cert-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  .cert-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: rgba(0,0,0,0.05);
+    color: var(--mid);
+    font-weight: 500;
+  }
+
+  /* ── LWE BLOCK ── */
+  .lwe-block {
+    background: var(--lwe);
+    color: #fff;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 48px;
+  }
+
+  .lwe-header {
+    padding: 24px 32px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .lwe-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .lwe-sub {
+    font-size: 12px;
+    color: var(--lwe-acc);
+    opacity: 0.85;
+  }
+
+  .lwe-body {
+    padding: 24px 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+  }
+
+  .lwe-card {
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .lwe-card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--lwe-acc);
+    margin-bottom: 6px;
+  }
+
+  .lwe-card-content {
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+  }
+
+  /* ── CROSS-PROPERTY TABLE ── */
+  .cross-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 48px;
+    font-size: 12px;
+  }
+
+  .cross-table thead tr {
+    background: var(--navy);
+  }
+
+  .cross-table thead th {
+    padding: 10px 14px;
+    text-align: left;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    font-weight: 400;
+  }
+
+  .cross-table thead th:not(:first-child) {
+    text-align: center;
+  }
+
+  .cross-table tbody tr:nth-child(odd) {
+    background: rgba(240,235,224,0.3);
+  }
+
+  .cross-table tbody td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--linen);
+    vertical-align: middle;
+  }
+
+  .cross-table tbody td:not(:first-child) {
+    text-align: center;
+    color: var(--dark);
+    font-size: 12px;
+  }
+
+  .cross-table .row-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    color: var(--mid);
+    text-transform: uppercase;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+
+  /* ── BRIDGE CALLOUT ── */
+  .bridge-callout {
+    background: var(--navy);
+    color: #fff;
+    padding: 28px 36px;
+    border-radius: 4px;
+    margin-bottom: 48px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .bridge-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .bridge-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .bridge-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    max-width: 640px;
+  }
+
+  .bridge-loop {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 600;
+    font-style: italic;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--navy);
+    padding: 18px 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-left {
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-right {
+    font-size: 11px;
+    color: rgba(255,255,255,0.25);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── DIVIDER ── */
+  .section-gap { margin-bottom: 56px; }
+
+  /* ── INLINE LABEL ── */
+  .inline-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 8px;
+  }
+
+  /* ── WINE LIST ── */
+  .wine-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .wine-tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.05);
+    color: var(--dark);
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<div class="header">
+  <div class="header-eyebrow">Harmony Estate Wineries of Leelanau · Marketing Plan · Section 2 of 6</div>
+  <div class="header-title">Brand Architecture</div>
+  <div class="header-subtitle">One umbrella. Four distinct identities.</div>
+  <div class="header-desc">This section defines each brand's role, positioning, voice, content spokes, and operating rules. Every marketing decision, content piece, and guest interaction should be tested against these definitions before execution.</div>
+
+  <!-- brand chips -->
+  <div class="brand-strip" style="margin-top:32px; background:transparent;">
+    <div class="brand-chip">
+      <div class="brand-chip-name" style="color:var(--bl-acc);">Bel Lago</div>
+      <div class="brand-chip-nick" style="color:#fff;">The Lab</div>
+      <div class="brand-chip-pass" style="color:var(--bl-acc);">The Root</div>
+    </div>
+    <div class="brand-chip">
+      <div class="brand-chip-name" style="color:var(--fv-acc);">French Valley</div>
+      <div class="brand-chip-nick" style="color:#fff;">The Backyard</div>
+      <div class="brand-chip-pass" style="color:var(--fv-acc);">The Roam</div>
+    </div>
+    <div class="brand-chip">
+      <div class="brand-chip-name" style="color:var(--db-acc);">Dune Bird</div>
+      <div class="brand-chip-nick" style="color:#fff;">The Studio</div>
+      <div class="brand-chip-pass" style="color:var(--db-acc);">The Rise</div>
+    </div>
+    <div class="brand-chip">
+      <div class="brand-chip-name" style="color:var(--nf-acc);">North Farm</div>
+      <div class="brand-chip-nick" style="color:#fff;">The Estate</div>
+      <div class="brand-chip-pass" style="color:var(--nf-acc);">The Return</div>
+    </div>
+    <div class="brand-chip">
+      <div class="brand-chip-name" style="color:var(--lwe-acc);">LWE</div>
+      <div class="brand-chip-nick" style="color:#fff;">The Loop</div>
+      <div class="brand-chip-pass" style="color:var(--lwe-acc);">leelanauwineexperiences.com</div>
+    </div>
+  </div>
+</div><!-- /header -->
+
+<div class="body">
+
+  <!-- ══ 2.1 THE PORTFOLIO SYSTEM ══ -->
+  <div class="section-header">
+    <div class="section-label">2.1</div>
+    <div class="section-title">The Portfolio System</div>
+  </div>
+  <p class="section-desc">We grow by sharing customers. The flywheel moves a single guest through discovery, capture, repeat purchase, and referral — and each brand plays a role in that loop. The goal is not four separate businesses. It is one connected engine with four distinct entry points.</p>
+
+  <!-- flywheel -->
+  <div class="flywheel">
+    <div class="fw-step">
+      <div class="fw-num">01</div>
+      <div class="fw-title">Discover</div>
+      <div class="fw-desc">SEO, social, word of mouth, drive-by, print</div>
+    </div>
+    <div class="fw-step">
+      <div class="fw-num">02</div>
+      <div class="fw-title">Visit</div>
+      <div class="fw-desc">First experience at any one of the four properties</div>
+    </div>
+    <div class="fw-step">
+      <div class="fw-num">03</div>
+      <div class="fw-title">Capture</div>
+      <div class="fw-desc">Name + email, follow, Passport stamp, club inquiry</div>
+    </div>
+    <div class="fw-step">
+      <div class="fw-num">04</div>
+      <div class="fw-title">Follow-up</div>
+      <div class="fw-desc">Email, retargeting, sister-property invite, seasonal offer</div>
+    </div>
+    <div class="fw-step">
+      <div class="fw-num">05</div>
+      <div class="fw-title">Return + Buy</div>
+      <div class="fw-desc">Club, bottles, event tickets, lodging, cross-property visit</div>
+    </div>
+    <div class="fw-step">
+      <div class="fw-num">06</div>
+      <div class="fw-title">Refer</div>
+      <div class="fw-desc">5-star reviews, friend recommendations, social sharing</div>
+    </div>
+  </div>
+
+  <!-- roles table -->
+  <div class="section-header">
+    <div class="section-label">2.2</div>
+    <div class="section-title">Brand Roles at a Glance</div>
+  </div>
+  <p class="section-desc">These are not interchangeable. Each property owns a distinct emotional territory and guest type. Blurring these roles costs cross-property visits and reduces the portfolio's reason-to-return power.</p>
+
+  <table class="roles-table" style="margin-bottom:48px;">
+    <thead>
+      <tr>
+        <th style="width:16%;">Brand</th>
+        <th style="width:22%;">What It Owns</th>
+        <th style="width:20%;">Primary Guest</th>
+        <th style="width:22%;">Signature Experience</th>
+        <th style="width:20%;">Quick Rule</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <span class="brand-dot" style="background:var(--bl);"></span>
+          <div class="brand-name-cell">Bel Lago</div>
+          <div class="brand-nick">The Lab · The Root</div>
+        </td>
+        <td>The classic, guided estate wine experience — learn something every visit</td>
+        <td>Wine-first visitors, gift buyers, curious learners, anniversaries</td>
+        <td>Guided tasting with terroir context, barrel-aged reds, rare varieties</td>
+        <td class="quick-rule-cell">"If it doesn't deepen the wine story — it's not Bel Lago."</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="brand-dot" style="background:var(--fv);"></span>
+          <div class="brand-name-cell">French Valley</div>
+          <div class="brand-nick">The Backyard · The Roam</div>
+        </td>
+        <td>The community outdoor playground — easy, social, no plan required</td>
+        <td>Groups, locals, families, live music fans, "let's do something" visitors</td>
+        <td>Live music nights, seasonal festivals, open-air gathering, local pours</td>
+        <td class="quick-rule-cell">"If it's not easy, social, and outdoorsy — it's not French Valley."</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="brand-dot" style="background:var(--db-acc);"></span>
+          <div class="brand-name-cell">Dune Bird</div>
+          <div class="brand-nick">The Studio · The Rise</div>
+        </td>
+        <td>The modern beverage destination — wine, cider, espresso, design, no pretension</td>
+        <td>Wine-curious younger adults, coffee crowd, design-aware travelers, remote workers</td>
+        <td>Espresso + wine ritual, design-forward interior, day-to-evening flow</td>
+        <td class="quick-rule-cell">"If it's smart, intentional, unexpected — it fits. Cute farm fun — it doesn't."</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="brand-dot" style="background:var(--nf);"></span>
+          <div class="brand-name-cell">North Farm</div>
+          <div class="brand-nick">The Estate · The Return</div>
+        </td>
+        <td>The sophisticated escape — 180 regenerative acres, lodging, where the wine begins</td>
+        <td>Luxury travelers, retreat planners, wine club members, weddings, elopements</td>
+        <td>Estate lodging, vineyard retreats, private dinners, farmhouse stay</td>
+        <td class="quick-rule-cell">"If it doesn't belong on 180 acres of regenerative farmland — it's not North Farm."</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ══ 2.3 BEL LAGO ══ -->
+  <div class="section-header">
+    <div class="section-label">2.3</div>
+    <div class="section-title">Bel Lago — Brand Identity</div>
+  </div>
+
+  <div class="brand-block">
+    <div class="brand-block-header" style="background:var(--bl); color:#fff;">
+      <div>
+        <div class="brand-block-eyebrow" style="color:var(--bl-acc);">Bel Lago Winery · Est. 1992 · Cedar, Michigan</div>
+        <div class="brand-block-name" style="color:#fff;">The Lab</div>
+        <div class="brand-block-position">Leelanau's benchmark estate winery — where vineyard science and patient winemaking turn every tasting into a moment of discovery.</div>
+      </div>
+      <div class="brand-block-badge" style="background:rgba(244,187,65,0.15); color:var(--bl-acc);">Lane A Anchor</div>
+    </div>
+
+    <div class="brand-block-body" style="background:var(--bl-bg);">
+
+      <!-- story -->
+      <div class="inline-label">Brand Story</div>
+      <div class="story-block" style="border-color:var(--bl);">
+        Bel Lago began in 1992 in the vineyard, founded by Dr. Charles Edson — a PhD in viticulture and enology whose scientist's curiosity helped shape what Northern Michigan wine could become. Today, Bel Lago is an award-winning estate winery rooted in sustainability, hand-tended vineyards, and a deep respect for terroir. Every decision — from pruning to harvest to cellar aging — is made with intention, so each wine expresses the land, the season, and the time it takes to do things right. From the tasting room overlooking Lake Leelanau, we invite guests to experience wine at its source. Questions are welcomed, preferences respected, and every pour comes with context.
+      </div>
+
+      <!-- three cards -->
+      <div class="brand-block-grid">
+        <div class="block-card">
+          <div class="block-card-label">Brand Promise</div>
+          <div class="block-card-content">You'll leave understanding more about wine than when you arrived — whether you're brand new or already fluent.</div>
+        </div>
+        <div class="block-card">
+          <div class="block-card-label">Guest Persona</div>
+          <div class="block-card-content">Wine-first visitors seeking depth. Gift buyers who want to bring back something meaningful. Curious learners who ask questions. Anniversary couples who want the occasion to feel earned.</div>
+        </div>
+        <div class="block-card">
+          <div class="block-card-label">Core Feeling</div>
+          <div class="block-card-content"><strong>Refined · Calm · Place-driven · Curious.</strong> Guests leave knowing more about what they tasted — and why it tasted that way.</div>
+        </div>
+        <div class="block-card">
+          <div class="block-card-label">Signature Experience</div>
+          <div class="block-card-content">Guided tasting with terroir, vintage, and technique context. Barrel-aged reds aged 30–48 months. Rare cool-climate varieties — Auxerrois, Grüner Veltliner, Siegerrebe. Tasting room overlooking Lake Leelanau.</div>
+        </div>
+      </div>
+
+      <!-- wines -->
+      <div class="inline-label">Wine Identity</div>
+      <div class="wine-list" style="margin-bottom:20px;">
+        <span class="wine-tag" style="background:rgba(8,48,84,0.07); color:var(--bl);">Riesling</span>
+        <span class="wine-tag" style="background:rgba(8,48,84,0.07); color:var(--bl);">Pinot Noir</span>
+        <span class="wine-tag" style="background:rgba(8,48,84,0.07); color:var(--bl);">Sparkling</span>
+        <span class="wine-tag" style="background:rgba(8,48,84,0.07); color:var(--bl);">Auxerrois</span>
+        <span class="wine-tag" style="background:rgba(8,48,84,0.07); color:var(--bl);">Gewürztraminer</span>
+        <span class="wine-tag" style="background:rgba(8,48,84,0.07); color:var(--bl);">Blaufrankisch</span>
+        <span class="wine-tag" style="background:rgba(8,48,84,0.07); color:var(--bl);">Chardonnay</span>
+        <span class="wine-tag" style="background:rgba(8,48,84,0.07); color:var(--bl);">Cab Franc</span>
+        <span class="wine-tag" style="background:rgba(8,48,84,0.07); color:var(--bl);">Vertical Tastings</span>
+      </div>
+
+      <!-- content spokes -->
+      <div class="inline-label">Content Spokes</div>
+      <div class="spokes-row" style="margin-bottom:20px;">
+        <span class="spoke" style="background:rgba(8,48,84,0.08); color:var(--bl);">The Vineyard Science Story</span>
+        <span class="spoke" style="background:rgba(8,48,84,0.08); color:var(--bl);">Rare Varieties</span>
+        <span class="spoke" style="background:rgba(8,48,84,0.08); color:var(--bl);">The Long-Aging Reds</span>
+        <span class="spoke" style="background:rgba(8,48,84,0.08); color:var(--bl);">Education Without Intimidation</span>
+        <span class="spoke" style="background:rgba(8,48,84,0.08); color:var(--bl);">Terroir + Vintage</span>
+      </div>
+
+      <!-- voice -->
+      <div class="voice-examples">
+        <div class="voice-label">Brand Voice — Staff Language Examples</div>
+        <div class="voice-example">"Want the quick version or the nerdy version?"</div>
+        <div class="voice-example">"Do you like bright and crisp, or soft and round?"</div>
+        <div class="voice-example">"Here's what you're tasting — and here's why it tastes that way."</div>
+      </div>
+
+      <!-- do/don't -->
+      <div class="do-dont">
+        <div class="do-col">
+          <div class="do-dont-label">Do</div>
+          <ul class="do-dont-list">
+            <li>Education moment in every tasting</li>
+            <li>Reference terroir, vintage, technique</li>
+            <li>Name the rare variety and explain it</li>
+            <li>Invite the "why" question</li>
+            <li>Connect guest to the winemaker's decisions</li>
+          </ul>
+        </div>
+        <div class="dont-col">
+          <div class="do-dont-label">Don't</div>
+          <ul class="do-dont-list">
+            <li>Party shots or "great place to hang" framing</li>
+            <li>Rush through pours without context</li>
+            <li>Position as casual or unplanned</li>
+            <li>Generic "beautiful winery" language</li>
+            <li>Skip the story behind the bottle</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- quick rule -->
+      <div class="quick-rule-callout" style="background:rgba(8,48,84,0.06); border-left:3px solid var(--bl);">
+        <div class="quick-rule-callout-label" style="color:var(--bl);">The Bel Lago Quick Rule</div>
+        <div class="quick-rule-callout-text" style="color:var(--bl);">"If it doesn't deepen the wine story — it's not Bel Lago."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 2.4 FRENCH VALLEY ══ -->
+  <div class="section-header">
+    <div class="section-label">2.4</div>
+    <div class="section-title">French Valley Vineyard — Brand Identity</div>
+  </div>
+
+  <div class="brand-block">
+    <div class="brand-block-header" style="background:var(--fv); color:#fff;">
+      <div>
+        <div class="brand-block-eyebrow" style="color:var(--fv-acc);">French Valley Vineyard · Est. 2000 · Leelanau Peninsula</div>
+        <div class="brand-block-name" style="color:#fff;">The Backyard</div>
+        <div class="brand-block-position">Leelanau's backyard — open land, local pours, and live music that make it easy to gather and stay awhile.</div>
+      </div>
+      <div class="brand-block-badge" style="background:rgba(143,196,189,0.15); color:var(--fv-acc);">Community Hub</div>
+    </div>
+
+    <div class="brand-block-body" style="background:var(--fv-bg);">
+
+      <div class="inline-label">Brand Story</div>
+      <div class="story-block" style="border-color:var(--fv);">
+        French Valley started in 2000 with five acres of grapes on a former cherry farm and a simple idea: create a place where people can slow down, spread out, and enjoy life together under Northern Michigan skies. Over time, it grew into a 70-acre escape with vineyard views, orchards, and room to roam — plus wine, small-batch beer, and cider made for sharing. It's the kind of place you drop into on a whim, bring a group, catch live music, or come back for a seasonal festival. Think of it as Leelanau County's backyard: no dress code, no pressure, no reservations required — just open space, local pours, and an atmosphere that makes it easy to stay awhile.
+      </div>
+
+      <div class="brand-block-grid">
+        <div class="block-card">
+          <div class="block-card-label">Brand Promise</div>
+          <div class="block-card-content">You'll feel instantly comfortable — like you can exhale, spread out, and make a day of it.</div>
+        </div>
+        <div class="block-card">
+          <div class="block-card-label">Guest Persona</div>
+          <div class="block-card-content">Groups and families looking for no-fuss days out. Live music fans. "Let's do something" visitors who didn't plan ahead. Locals building a seasonal tradition.</div>
+        </div>
+        <div class="block-card">
+          <div class="block-card-label">Core Feeling</div>
+          <div class="block-card-content"><strong>Warm · Playful · Grounded · Real.</strong> Guests feel like they landed in the right place — no pretension, no rush, all welcome.</div>
+        </div>
+        <div class="block-card">
+          <div class="block-card-label">Signature Experience</div>
+          <div class="block-card-content">Live music nights with room to roam. Seasonal festivals across the 70-acre property. Open-air gathering with orchards, vineyard views, and space for groups of any size.</div>
+        </div>
+      </div>
+
+      <!-- community partnerships -->
+      <div class="inline-label">Community Partnerships</div>
+      <div class="brand-block-grid-3" style="margin-bottom:20px;">
+        <div class="block-card">
+          <div class="block-card-label">Leelanau Conservancy</div>
+          <div class="block-card-content">An ongoing relationship rooted in shared values — protecting the land that makes Leelanau worth visiting.</div>
+        </div>
+        <div class="block-card">
+          <div class="block-card-label">Sugarloaf Mountain</div>
+          <div class="block-card-content">Two estate wines — Sugarloaf Red and Sugarloaf White. $2 per bottle sold supports the partnership.</div>
+        </div>
+        <div class="block-card">
+          <div class="block-card-label">Bay Theatre — Premier Sponsor</div>
+          <div class="block-card-content">Logo on screen before every film, e-blasts, social (~25K impressions). 20 movie tickets + event space annually.</div>
+        </div>
+      </div>
+
+      <!-- beverage identity -->
+      <div class="inline-label">Beverage Identity</div>
+      <div class="wine-list" style="margin-bottom:20px;">
+        <span class="wine-tag" style="background:rgba(31,45,45,0.07); color:var(--fv);">Fun &amp; Affordable Blends</span>
+        <span class="wine-tag" style="background:rgba(31,45,45,0.07); color:var(--fv);">Sugarloaf Red</span>
+        <span class="wine-tag" style="background:rgba(31,45,45,0.07); color:var(--fv);">Sugarloaf White</span>
+        <span class="wine-tag" style="background:rgba(31,45,45,0.07); color:var(--fv);">Small-Batch Beer</span>
+        <span class="wine-tag" style="background:rgba(31,45,45,0.07); color:var(--fv);">Cider</span>
+      </div>
+
+      <!-- content spokes -->
+      <div class="inline-label">Content Spokes</div>
+      <div class="spokes-row" style="margin-bottom:20px;">
+        <span class="spoke" style="background:rgba(31,45,45,0.07); color:var(--fv);">The Pour</span>
+        <span class="spoke" style="background:rgba(31,45,45,0.07); color:var(--fv);">The Land</span>
+        <span class="spoke" style="background:rgba(31,45,45,0.07); color:var(--fv);">The Vibe</span>
+        <span class="spoke" style="background:rgba(31,45,45,0.07); color:var(--fv);">The Calendar</span>
+        <span class="spoke" style="background:rgba(31,45,45,0.07); color:var(--fv);">Community Connections</span>
+      </div>
+
+      <!-- voice -->
+      <div class="voice-examples">
+        <div class="voice-label">Brand Voice — Staff Language + Post Examples</div>
+        <div class="voice-example">"Hey friends — we'll have the doors open Friday at 3."</div>
+        <div class="voice-example">"We're closed today, but back tomorrow — see you out here."</div>
+        <div class="voice-example">"Some nights it's music under the stars. Either way, it's your place to return to."</div>
+      </div>
+
+      <!-- do/don't -->
+      <div class="do-dont">
+        <div class="do-col">
+          <div class="do-dont-label">Do</div>
+          <ul class="do-dont-list">
+            <li>Genuine social energy — groups, laughter, people in the moment</li>
+            <li>Outdoor setting with open sky and room to roam</li>
+            <li>Live music, seasonal events, community ties</li>
+            <li>First-person plural: "we're open," "come find us"</li>
+            <li>Community partners front and center</li>
+          </ul>
+        </div>
+        <div class="dont-col">
+          <div class="do-dont-label">Don't</div>
+          <ul class="do-dont-list">
+            <li>Refined or quiet aesthetics (that's Bel Lago)</li>
+            <li>Wine education as the primary message</li>
+            <li>Staged or try-hard visual content</li>
+            <li>Corporate or formal tone anywhere</li>
+            <li>Skip the music, land, and seasonal cues</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="quick-rule-callout" style="background:rgba(31,45,45,0.06); border-left:3px solid var(--fv);">
+        <div class="quick-rule-callout-label" style="color:var(--fv);">The French Valley Quick Rule</div>
+        <div class="quick-rule-callout-text" style="color:var(--fv);">"If it's not easy, social, and outdoorsy — it's not French Valley."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 2.5 DUNE BIRD ══ -->
+  <div class="section-header">
+    <div class="section-label">2.5</div>
+    <div class="section-title">Dune Bird Winery — Brand Identity</div>
+  </div>
+
+  <div class="brand-block">
+    <div class="brand-block-header" style="background:var(--db); color:#fff;">
+      <div>
+        <img src="data:image/png;base64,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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//Z" alt="Dune Bird Winery Logo" style="height:56px; display:block; margin-bottom:12px;">
+        <div class="brand-block-eyebrow" style="color:var(--db-acc);">Dune Bird Winery · Est. 2021 · M-22, Leelanau Peninsula</div>
+        <div class="brand-block-name" style="color:#fff;">The Studio</div>
+        <div class="brand-block-position">A modern beverage destination designed for the non-pretentious — wine, cider, espresso, and cocktails in a space built around good design and better company.</div>
+      </div>
+      <div class="brand-block-badge" style="background:rgba(212,152,42,0.12); color:var(--db-acc);">Beverage-Forward</div>
+    </div>
+
+    <div class="brand-block-body" style="background:var(--db-bg);">
+
+      <div class="inline-label">Brand Story</div>
+      <div class="story-block" style="border-color:var(--db-acc);">
+        Dune Bird was created to be outside the box — a space in Leelanau County that fosters community and brings people together. Unique estate-grown grapes and an award-winning vintner set the stage, but this place is just as much for the non-wine drinker, the remote worker, the espresso connoisseur, the wanderer looking for a comfortable chair. Whether it's a glass of remarkable bubbly or a perfectly pulled espresso, with colleagues or a bridal party, in the sunshine-filled patio or by the fireplace — Dune Bird is built for all of it. Launched in 2021 as part of the Harmony Estate evolution, the brand represents a deliberate break from tasting room convention.
+      </div>
+
+      <div class="brand-block-grid">
+        <div class="block-card">
+          <div class="block-card-label">Brand Promise</div>
+          <div class="block-card-content" style="font-weight:600; font-size:15px; font-style:italic;">"Show up how you are. We'll take it from there."</div>
+        </div>
+        <div class="block-card">
+          <div class="block-card-label">Guest Persona</div>
+          <div class="block-card-content">Wine-curious younger adults. The coffee-first crowd. Design-aware travelers who know what they like. Remote workers who need a spot. People who don't want to feel like they're at a winery.</div>
+        </div>
+        <div class="block-card">
+          <div class="block-card-label">Core Feeling</div>
+          <div class="block-card-content"><strong>Modern · Edgy · Approachable · Non-pretentious.</strong> Guests feel cool for being here — not intimidated, not condescended to.</div>
+        </div>
+        <div class="block-card">
+          <div class="block-card-label">Signature Experience</div>
+          <div class="block-card-content">Espresso + wine ritual. Design-forward interiors — two fireplaces, sun-filled patio. Day-to-evening flow for any occasion or no occasion. Award-winning Riesling.</div>
+        </div>
+      </div>
+
+      <!-- beverage + awards -->
+      <div class="inline-label">Beverage Identity + Recognition</div>
+      <div class="wine-list" style="margin-bottom:20px;">
+        <span class="wine-tag" style="background:rgba(212,152,42,0.1); color:#7A5A10;">Estate Wine</span>
+        <span class="wine-tag" style="background:rgba(212,152,42,0.1); color:#7A5A10;">Double Gold Riesling</span>
+        <span class="wine-tag" style="background:rgba(212,152,42,0.1); color:#7A5A10;">Sparkling</span>
+        <span class="wine-tag" style="background:rgba(212,152,42,0.1); color:#7A5A10;">Cider</span>
+        <span class="wine-tag" style="background:rgba(212,152,42,0.1); color:#7A5A10;">Cocktails</span>
+        <span class="wine-tag" style="background:rgba(212,152,42,0.1); color:#7A5A10;">Espresso</span>
+      </div>
+
+      <!-- content spokes -->
+      <div class="inline-label">Content Spokes</div>
+      <div class="spokes-row" style="margin-bottom:20px;">
+        <span class="spoke" style="background:rgba(13,13,13,0.07); color:var(--db);">The M-22 Ritual</span>
+        <span class="spoke" style="background:rgba(13,13,13,0.07); color:var(--db);">Design Language</span>
+        <span class="spoke" style="background:rgba(13,13,13,0.07); color:var(--db);">Mixtape Menus</span>
+        <span class="spoke" style="background:rgba(13,13,13,0.07); color:var(--db);">The Espresso Story</span>
+        <span class="spoke" style="background:rgba(13,13,13,0.07); color:var(--db);">Day to Evening</span>
+      </div>
+
+      <!-- voice -->
+      <div class="voice-examples">
+        <div class="voice-label">Brand Voice — Tone + Examples</div>
+        <div class="voice-example">"Closed until Friday. See you then."</div>
+        <div class="voice-example">"Double Gold. No big deal. (Just kidding — kind of a big deal.)"</div>
+        <div class="voice-example">"The espresso is good. The Riesling is better. You don't have to choose."</div>
+      </div>
+
+      <!-- duck detail -->
+      <div class="block-card" style="margin-bottom:20px; border-left:3px solid var(--db-acc);">
+        <div class="block-card-label">The Duck Detail — Use Carefully</div>
+        <div class="block-card-content">Indian Runner Ducks serve as natural pest management in the vineyard. Frame as: intentional · sustainable · clever. Never frame as a farm attraction, duck-themed event, or headline act. Micro-copy approved: "Natural pest management. Low-intervention farming." One subtle mention per menu or per post — never the story itself.</div>
+      </div>
+
+      <!-- do/don't -->
+      <div class="do-dont">
+        <div class="do-col">
+          <div class="do-dont-label">Do</div>
+          <ul class="do-dont-list">
+            <li>Design-forward atmosphere, day-to-night flow</li>
+            <li>Short sentences, present tense, confident voice</li>
+            <li>Subtle sustainability details as smart touches</li>
+            <li>Award recognition — factual, not boastful</li>
+            <li>Welcome non-wine drinkers explicitly</li>
+          </ul>
+        </div>
+        <div class="dont-col">
+          <div class="do-dont-label">Don't</div>
+          <ul class="do-dont-list">
+            <li>Rustic or cozy framing (that's North Farm)</li>
+            <li>Duck-themed events or merch as a headline</li>
+            <li>Wine-pretentious language</li>
+            <li>Over-claim on team composition or certifications</li>
+            <li>"Farm attraction" or "petting zoo" energy — ever</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- palette -->
+      <div class="inline-label">Brand Identity System</div>
+      <div style="display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap;">
+        <div style="display:flex; flex-direction:column; align-items:center; gap:4px;">
+          <div style="width:32px; height:32px; border-radius:4px; background:#0D0D0D; border:1px solid rgba(0,0,0,0.1);"></div>
+          <div style="font-family:'DM Mono',monospace; font-size:8px; color:var(--mid); letter-spacing:0.05em;">#0D0D0D</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:4px;">
+          <div style="width:32px; height:32px; border-radius:4px; background:#59551D; border:1px solid rgba(0,0,0,0.1);"></div>
+          <div style="font-family:'DM Mono',monospace; font-size:8px; color:var(--mid); letter-spacing:0.05em;">#59551D</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:4px;">
+          <div style="width:32px; height:32px; border-radius:4px; background:#D4982A; border:1px solid rgba(0,0,0,0.1);"></div>
+          <div style="font-family:'DM Mono',monospace; font-size:8px; color:var(--mid); letter-spacing:0.05em;">#D4982A</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:4px;">
+          <div style="width:32px; height:32px; border-radius:4px; background:#B9BEBF; border:1px solid rgba(0,0,0,0.1);"></div>
+          <div style="font-family:'DM Mono',monospace; font-size:8px; color:var(--mid); letter-spacing:0.05em;">#B9BEBF</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:4px;">
+          <div style="width:32px; height:32px; border-radius:4px; background:#F7F6EC; border:1px solid rgba(0,0,0,0.12);"></div>
+          <div style="font-family:'DM Mono',monospace; font-size:8px; color:var(--mid); letter-spacing:0.05em;">#F7F6EC</div>
+        </div>
+        <div style="font-size:11px; color:var(--mid); display:flex; align-items:center; margin-left:8px;">Near Black · Olive · Amber · Silver Sage · Warm Ivory — Shackleton (headline) · TT Norms (body)</div>
+      </div>
+
+      <div class="quick-rule-callout" style="background:rgba(13,13,13,0.05); border-left:3px solid var(--db);">
+        <div class="quick-rule-callout-label" style="color:var(--db);">The Dune Bird Quick Rule</div>
+        <div class="quick-rule-callout-text" style="color:var(--db);">"If it's smart, intentional, unexpected — it fits. Cute farm fun — it doesn't."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 2.6 NORTH FARM ══ -->
+  <div class="section-header">
+    <div class="section-label">2.6</div>
+    <div class="section-title">North Farm — Brand Identity</div>
+  </div>
+
+  <div class="brand-block">
+    <div class="brand-block-header" style="background:var(--nf); color:#fff;">
+      <div>
+        <div class="brand-block-eyebrow" style="color:var(--nf-acc);">North Farm · 180 Acres · Leelanau Peninsula</div>
+        <div class="brand-block-name" style="color:#fff;">The Estate</div>
+        <div class="brand-block-position">A working vineyard and farmhouse retreat — 180 regenerative acres where the wine begins, time slows down, and the land does the work.</div>
+      </div>
+      <div class="brand-block-badge" style="background:rgba(184,149,106,0.15); color:var(--nf-acc);">Estate + Lodging</div>
+    </div>
+
+    <div class="brand-block-body" style="background:var(--nf-bg);">
+
+      <div class="inline-label">Brand Story</div>
+      <div class="story-block" style="border-color:var(--nf-acc);">
+        North Farm is a working vineyard and farmhouse retreat on the Leelanau Peninsula. Across 180 acres, we grow Pinot Gris, Pinot Noir, Chardonnay, Cabernet Franc, Merlot, and Riesling while practicing regenerative farming. From vineyards and pastures to wildflower fields and hardwood forests, every acre supports a healthy, sustainable ecosystem. This is where the HEWL estate wines begin. It is also where guests come to arrive — fully, away from everything — in two historic farmhouses that sleep 14 and 8. The North Farm standard: slow down, look at what the land is doing, and pour something made here.
+      </div>
+
+      <div class="brand-block-grid">
+        <div class="block-card">
+          <div class="block-card-label">Core Intention Words</div>
+          <div class="block-card-content" style="font-weight:600;">Rooted · Gracious · Slow</div>
+        </div>
+        <div class="block-card">
+          <div class="block-card-label">Brand Pillars</div>
+          <div class="block-card-content"><strong>Refined Wildness</strong> — polished but untamed.<br><strong>Where the Wine Begins</strong> — the source property for the estate.<br><strong>The Long View</strong> — regenerative farming, patient decisions.</div>
+        </div>
+        <div class="block-card">
+          <div class="block-card-label">Guest Persona</div>
+          <div class="block-card-content">Luxury travelers who want to disappear. Retreat and wedding planners. Wine club members who want to see where it's grown. Elopements. Corporate off-sites with taste.</div>
+        </div>
+        <div class="block-card">
+          <div class="block-card-label">Signature Experience</div>
+          <div class="block-card-content">Farmhouse (sleeps 14) + Granary (sleeps 8). Estate dinners and vineyard retreats. Sip House wine bar and bottle shop. 180 acres of regenerative farmland.</div>
+        </div>
+      </div>
+
+      <!-- certifications -->
+      <div class="inline-label" style="margin-bottom:6px;">Triple Certification</div>
+      <div class="cert-row" style="margin-bottom:20px;">
+        <span class="cert-tag" style="background:rgba(26,20,16,0.06); color:var(--nf);">SIP Certified</span>
+        <span class="cert-tag" style="background:rgba(26,20,16,0.06); color:var(--nf);">MAEAP Verified</span>
+        <span class="cert-tag" style="background:rgba(26,20,16,0.06); color:var(--nf);">Great Lakes Sustainable Wine Alliance</span>
+      </div>
+
+      <!-- wines -->
+      <div class="inline-label">Estate Wine Identity</div>
+      <div class="wine-list" style="margin-bottom:20px;">
+        <span class="wine-tag" style="background:rgba(26,20,16,0.06); color:var(--nf);">Auxerrois</span>
+        <span class="wine-tag" style="background:rgba(26,20,16,0.06); color:var(--nf);">Pinot Noir</span>
+        <span class="wine-tag" style="background:rgba(26,20,16,0.06); color:var(--nf);">Riesling</span>
+        <span class="wine-tag" style="background:rgba(26,20,16,0.06); color:var(--nf);">Chardonnay</span>
+        <span class="wine-tag" style="background:rgba(26,20,16,0.06); color:var(--nf);">Cab Franc</span>
+        <span class="wine-tag" style="background:rgba(26,20,16,0.06); color:var(--nf);">Merlot</span>
+        <span class="wine-tag" style="background:rgba(26,20,16,0.06); color:var(--nf);">Pinot Gris</span>
+      </div>
+
+      <!-- spokes -->
+      <div class="inline-label">Content Spokes</div>
+      <div class="spokes-row" style="margin-bottom:20px;">
+        <span class="spoke" style="background:rgba(26,20,16,0.06); color:var(--nf);">The Arrival</span>
+        <span class="spoke" style="background:rgba(26,20,16,0.06); color:var(--nf);">Regenerative Farming</span>
+        <span class="spoke" style="background:rgba(26,20,16,0.06); color:var(--nf);">The Estate Standard</span>
+        <span class="spoke" style="background:rgba(26,20,16,0.06); color:var(--nf);">Where the Wine Begins</span>
+        <span class="spoke" style="background:rgba(26,20,16,0.06); color:var(--nf);">The Long View</span>
+      </div>
+
+      <!-- voice -->
+      <div class="voice-examples">
+        <div class="voice-label">Brand Voice — Tone + Examples</div>
+        <div class="voice-example">"180 acres. Two farmhouses. One reason to stay longer."</div>
+        <div class="voice-example">"Every grape we grow here eventually becomes a bottle somewhere in the portfolio."</div>
+        <div class="voice-example">"The land does most of the work. We just pay attention."</div>
+      </div>
+
+      <!-- do/don't -->
+      <div class="do-dont">
+        <div class="do-col">
+          <div class="do-dont-label">Do</div>
+          <ul class="do-dont-list">
+            <li>Convey the feeling of arrival — space, slowness, scale</li>
+            <li>Name the specific use case (wedding, retreat, club visit)</li>
+            <li>Reference the regenerative farming and certifications</li>
+            <li>Connect North Farm as the source of estate wines</li>
+            <li>Show the land doing its work — visual and written</li>
+          </ul>
+        </div>
+        <div class="dont-col">
+          <div class="do-dont-label">Don't</div>
+          <ul class="do-dont-list">
+            <li>Generic vacation rental content</li>
+            <li>Overly casual or "backyard" framing</li>
+            <li>Overlook the wine connection — it's the source</li>
+            <li>Over-luxurify without grounding in the land</li>
+            <li>Position as a tasting room (it's a retreat + source property)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="quick-rule-callout" style="background:rgba(26,20,16,0.05); border-left:3px solid var(--nf);">
+        <div class="quick-rule-callout-label" style="color:var(--nf);">The North Farm Quick Rule</div>
+        <div class="quick-rule-callout-text" style="color:var(--nf);">"If it doesn't belong on 180 acres of regenerative farmland — it's not North Farm."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 2.7 LWE ══ -->
+  <div class="section-header">
+    <div class="section-label">2.7</div>
+    <div class="section-title">Leelanau Wine Experiences — The Connecting Layer</div>
+  </div>
+  <p class="section-desc">LWE is the portfolio-wide experience umbrella. It is not a fifth brand — it is the system that makes the four brands feel like a destination rather than four separate stops. Every experience booked through LWE feeds the flywheel across all four properties.</p>
+
+  <div class="lwe-block">
+    <div class="lwe-header">
+      <div>
+        <div class="lwe-title">Leelanau Wine Experiences</div>
+        <div class="lwe-sub">Agritourism & Experiential Hospitality · All Four Locations · leelanauwineexperiences.com</div>
+      </div>
+      <div style="font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.1em; color:var(--lwe-acc); opacity:0.75; text-transform:uppercase; white-space:nowrap;">Educate · Delight · Connect</div>
+    </div>
+    <div class="lwe-body">
+      <div class="lwe-card">
+        <div class="lwe-card-label">Six Experience Categories</div>
+        <div class="lwe-card-content">Guided tastings · Estate tours · Vineyard walks · Private events · Culinary pairings · Lodging retreats — distributed across all four properties via Tock booking.</div>
+      </div>
+      <div class="lwe-card">
+        <div class="lwe-card-label">Brand Values</div>
+        <div class="lwe-card-content">Authentic · Sustainability First · Hospitality from the Heart · Community Connection · Craft & Care · Education & Exploration</div>
+      </div>
+      <div class="lwe-card">
+        <div class="lwe-card-label">Operations Standard</div>
+        <div class="lwe-card-content">Every LWE guest leaves with an email captured, a sister-property referral, and a reason to return. Tock booking is the primary system. STR-to-club conversion is the key metric.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 2.8 THE LEELANAU LOOP ══ -->
+  <div class="bridge-callout">
+    <div>
+      <div class="bridge-label">The Leelanau Loop</div>
+      <div class="bridge-title">One day. Four properties. 25 minutes apart on the Leelanau Peninsula.</div>
+      <div class="bridge-text">The Leelanau Loop is the portfolio's most powerful guest experience concept. A single day route — morning coffee and wine at Dune Bird, mid-day estate visit at North Farm, afternoon guided tasting at Bel Lago, evening at French Valley. Each stop earns a Passport stamp. The Passport program ties the four brands together without requiring a central hub. Every guest who completes the Loop becomes a multi-property advocate.</div>
+    </div>
+    <div class="bridge-loop">The Root<br>The Roam<br>The Rise<br>The Return</div>
+  </div>
+
+  <!-- ══ 2.9 CROSS-PROPERTY QUICK REFERENCE ══ -->
+  <div class="section-header">
+    <div class="section-label">2.9</div>
+    <div class="section-title">Cross-Property Quick Reference</div>
+  </div>
+  <p class="section-desc">A side-by-side snapshot for staff, contractors, and agency partners. Every piece of content produced for any brand should be validated against this table before publishing.</p>
+
+  <table class="cross-table" style="margin-bottom:48px;">
+    <thead>
+      <tr>
+        <th></th>
+        <th style="background:var(--bl); color:var(--bl-acc);">Bel Lago</th>
+        <th style="background:var(--fv); color:var(--fv-acc);">French Valley</th>
+        <th style="background:var(--db); color:var(--db-acc);">Dune Bird</th>
+        <th style="background:var(--nf); color:var(--nf-acc);">North Farm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="row-label">Staff Nickname</td>
+        <td style="background:var(--bl-bg); font-weight:600; color:var(--bl);">The Lab</td>
+        <td style="background:var(--fv-bg); font-weight:600; color:var(--fv);">The Backyard</td>
+        <td style="background:var(--db-bg); font-weight:600; color:var(--db);">The Studio</td>
+        <td style="background:var(--nf-bg); font-weight:600; color:var(--nf);">The Estate</td>
+      </tr>
+      <tr>
+        <td class="row-label">Passport Name</td>
+        <td>The Root</td>
+        <td>The Roam</td>
+        <td>The Rise</td>
+        <td>The Return</td>
+      </tr>
+      <tr>
+        <td class="row-label">Feeling</td>
+        <td style="background:var(--bl-bg);">Refined · Curious</td>
+        <td style="background:var(--fv-bg);">Warm · Playful</td>
+        <td style="background:var(--db-bg);">Modern · Edgy</td>
+        <td style="background:var(--nf-bg);">Rooted · Gracious</td>
+      </tr>
+      <tr>
+        <td class="row-label">Heading Font</td>
+        <td>Cormorant Garamond</td>
+        <td>Cosmos</td>
+        <td>Shackleton</td>
+        <td>Terlinga</td>
+      </tr>
+      <tr>
+        <td class="row-label">Body Font</td>
+        <td style="background:var(--bl-bg);">Gotham</td>
+        <td style="background:var(--fv-bg);">Vintage Goods + Gotham</td>
+        <td style="background:var(--db-bg);">TT Norms</td>
+        <td style="background:var(--nf-bg);">Lora + Work Sans</td>
+      </tr>
+      <tr>
+        <td class="row-label">Booking Platform</td>
+        <td>Vinoshipper + Tock</td>
+        <td>Vinoshipper + Tock</td>
+        <td>Commerce7 + Tock</td>
+        <td>VRBO + Tock</td>
+      </tr>
+      <tr>
+        <td class="row-label">Email Platform</td>
+        <td style="background:var(--bl-bg);">Mailchimp</td>
+        <td style="background:var(--fv-bg);">Mailchimp</td>
+        <td style="background:var(--db-bg);">Klaviyo</td>
+        <td style="background:var(--nf-bg);">Mailchimp</td>
+      </tr>
+      <tr>
+        <td class="row-label">Primary Content Platform</td>
+        <td>Instagram · YouTube</td>
+        <td>Instagram · Facebook · TikTok</td>
+        <td>Instagram · Pinterest</td>
+        <td>Instagram · Pinterest · Substack</td>
+      </tr>
+      <tr>
+        <td class="row-label">Lane A Bridge</td>
+        <td style="background:var(--bl-bg);">Wine club + bottle shop</td>
+        <td style="background:var(--fv-bg);">Event calendar + email</td>
+        <td style="background:var(--db-bg);">Commerce7 loyalty + email</td>
+        <td style="background:var(--nf-bg);">Lodging booking + club</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ══ 2.10 BRAND QUICK RULES SUMMARY ══ -->
+  <div class="section-header">
+    <div class="section-label">2.10</div>
+    <div class="section-title">The Four Quick Rules</div>
+  </div>
+  <p class="section-desc">Quick Rules are the overrides. When there is any doubt about whether content, signage, programming, or copy is on-brand — apply the relevant Quick Rule. If it doesn't pass, it doesn't go out.</p>
+
+  <div style="display:grid; gap:12px; margin-bottom:56px;">
+    <div style="display:grid; grid-template-columns:auto 1fr; gap:20px; align-items:center; padding:18px 24px; border-radius:4px; background:var(--bl-bg); border-left:4px solid var(--bl);">
+      <div style="font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--bl); opacity:0.7; white-space:nowrap;">Bel Lago</div>
+      <div style="font-family:'Playfair Display',serif; font-size:16px; font-weight:600; font-style:italic; color:var(--bl);">"If it doesn't deepen the wine story — it's not Bel Lago."</div>
+    </div>
+    <div style="display:grid; grid-template-columns:auto 1fr; gap:20px; align-items:center; padding:18px 24px; border-radius:4px; background:var(--fv-bg); border-left:4px solid var(--fv);">
+      <div style="font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--fv); opacity:0.7; white-space:nowrap;">French Valley</div>
+      <div style="font-family:'Playfair Display',serif; font-size:16px; font-weight:600; font-style:italic; color:var(--fv);">"If it's not easy, social, and outdoorsy — it's not French Valley."</div>
+    </div>
+    <div style="display:grid; grid-template-columns:auto 1fr; gap:20px; align-items:center; padding:18px 24px; border-radius:4px; background:var(--db-bg); border-left:4px solid var(--db);">
+      <div style="font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--db); opacity:0.7; white-space:nowrap;">Dune Bird</div>
+      <div style="font-family:'Playfair Display',serif; font-size:16px; font-weight:600; font-style:italic; color:var(--db);">"If it's smart, intentional, unexpected — it fits. Cute farm fun — it doesn't."</div>
+    </div>
+    <div style="display:grid; grid-template-columns:auto 1fr; gap:20px; align-items:center; padding:18px 24px; border-radius:4px; background:var(--nf-bg); border-left:4px solid var(--nf);">
+      <div style="font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--nf); opacity:0.7; white-space:nowrap;">North Farm</div>
+      <div style="font-family:'Playfair Display',serif; font-size:16px; font-weight:600; font-style:italic; color:var(--nf);">"If it doesn't belong on 180 acres of regenerative farmland — it's not North Farm."</div>
+    </div>
+  </div>
+
+</div><!-- /body -->
+
+<!-- ── FOOTER ── -->
+<div class="footer">
+  <div class="footer-left">Harmony Estate Wineries of Leelanau · Section 2: Brand Architecture · 2026</div>
+  <div class="footer-right">Confidential · leelanauwineexperiences.com</div>
+</div>
+
+</body>
+</html>

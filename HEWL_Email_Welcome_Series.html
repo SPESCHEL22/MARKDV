@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEWL Email Welcome Series — All 12 Emails</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#1B2A4A; --teal:#2E8B8B; --gold:#B8973A;
+    --cream:#FAF6ED; --linen:#F0EBE0; --mid:#7A7268; --dark:#1A1A1A;
+    --bl:#083054; --bl-acc:#F4B841; --bl-bg:#EBF0F7;
+    --fv:#1F2D2D; --fv-acc:#8fc4bd; --fv-bg:#E8F2EE; --clay:#c97c5d;
+    --db:#0D0D0D; --db-acc:#D4982A; --db-olive:#59551D; --db-bg:#F7F6EC;
+    --nf:#1A1410; --nf-acc:#B8956A; --nf-bg:#F2EDE4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--cream);color:var(--dark);font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.6;}
+
+  /* PAGE HEADER */
+  .page-header{background:var(--navy);padding:48px 72px 40px;}
+  .page-eyebrow{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+  .page-title{font-family:'Playfair Display',serif;font-size:40px;font-weight:700;color:#fff;line-height:1.1;margin-bottom:8px;}
+  .page-sub{font-family:'Playfair Display',serif;font-size:17px;font-style:italic;color:var(--gold);margin-bottom:20px;}
+  .page-desc{font-size:13px;color:rgba(255,255,255,0.45);max-width:600px;line-height:1.7;}
+
+  /* SEQUENCE STRIP */
+  .seq-strip{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,0.06);background:rgba(0,0,0,0.15);}
+  .seq-cell{padding:14px 20px;border-right:1px solid rgba(255,255,255,0.06);}
+  .seq-cell:last-child{border-right:none;}
+  .seq-num{font-family:'DM Mono',monospace;font-size:18px;font-weight:500;color:var(--gold);line-height:1;}
+  .seq-label{font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px;}
+
+  /* BODY */
+  .body{max-width:1100px;margin:0 auto;padding:56px 72px;}
+
+  /* BRAND SECTION HEADER */
+  .brand-header{padding:22px 28px;border-radius:4px 4px 0 0;margin-top:56px;display:flex;align-items:center;justify-content:space-between;}
+  .brand-header:first-of-type{margin-top:0;}
+  .bh-left{}
+  .bh-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;opacity:0.6;margin-bottom:4px;}
+  .bh-name{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;}
+  .bh-rule{font-size:12px;font-style:italic;opacity:0.65;margin-top:3px;max-width:460px;}
+  .bh-badge{font-family:'DM Mono',monospace;font-size:9px;padding:5px 12px;border-radius:12px;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;white-space:nowrap;}
+
+  /* EMAIL CARD */
+  .email-card{border:1px solid var(--linen);border-top:none;margin-bottom:0;}
+  .email-card:last-of-type{border-radius:0 0 4px 4px;margin-bottom:0;}
+
+  .email-meta{padding:16px 28px;border-bottom:1px solid var(--linen);display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;}
+  .email-num{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;padding:4px 10px;border-radius:12px;white-space:nowrap;}
+  .email-subject-block{}
+  .email-trigger{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal);margin-bottom:2px;}
+  .email-subject{font-size:14px;font-weight:600;color:var(--dark);}
+  .email-timing{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.08em;color:var(--mid);text-align:right;}
+
+  .email-body{padding:20px 28px 24px;background:#fff;}
+  .email-preview{font-size:11.5px;font-style:italic;color:var(--mid);margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed var(--linen);}
+  .email-preview-label{font-family:'DM Mono',monospace;font-size:8.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid);margin-bottom:3px;}
+  .email-copy{font-size:13.5px;line-height:1.8;color:var(--dark);}
+  .email-copy p{margin-bottom:12px;}
+  .email-copy p:last-of-type{margin-bottom:0;}
+  .email-cta-row{margin-top:16px;padding-top:14px;border-top:1px solid var(--linen);display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .email-cta{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;}
+  .email-cta-label{font-size:11px;color:var(--mid);font-style:italic;}
+
+  .email-notes{padding:12px 28px;border-top:1px solid var(--linen);background:rgba(240,235,224,0.3);font-size:11.5px;color:var(--mid);font-style:italic;}
+
+  /* SPACER */
+  .brand-spacer{height:1px;background:var(--linen);margin:8px 0;}
+
+  .footer{background:var(--navy);padding:18px 72px;display:flex;justify-content:space-between;margin-top:56px;}
+  .fl,.fr{font-size:11px;color:rgba(255,255,255,0.3);font-family:'DM Mono',monospace;letter-spacing:0.05em;}
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="page-eyebrow">Harmony Estate Wineries of Leelanau · Email Marketing</div>
+  <div class="page-title">Welcome Series</div>
+  <div class="page-sub">12 emails. 4 brands. One system that moves guests from first visit to lasting relationship.</div>
+  <div class="page-desc">Three emails per brand, triggered automatically on email capture. Each email is distinct in voice — a Bel Lago email should never read like a French Valley email. All CTAs point toward a Lane B action. All brand voice examples source directly from established Quick Rules and content spokes.</div>
+  <div class="seq-strip" style="margin-top:32px;">
+    <div class="seq-cell">
+      <div class="seq-num">Email 1</div>
+      <div class="seq-label">Day 0 · Brand story + what to expect · Welcome</div>
+    </div>
+    <div class="seq-cell">
+      <div class="seq-num">Email 2</div>
+      <div class="seq-label">Day 4 · Wine highlights + club / membership intro</div>
+    </div>
+    <div class="seq-cell">
+      <div class="seq-num">Email 3</div>
+      <div class="seq-label">Day 10 · Sister-property invitation · Loop activation</div>
+    </div>
+  </div>
+</div>
+
+<div class="body">
+
+<!-- ═══════════════════════════════════════ BEL LAGO ═══════════════════════════════════════ -->
+
+  <div class="brand-header" style="background:var(--bl); color:#fff; margin-top:0;">
+    <div class="bh-left">
+      <div class="bh-label" style="color:var(--bl-acc);">Brand 01 · The Root</div>
+      <div class="bh-name" style="color:#fff;">Bel Lago Winery</div>
+      <div class="bh-rule" style="color:rgba(255,255,255,0.55);">Education-forward. Every email teaches something. Voice: warm, precise, curious — never wine-pretentious.</div>
+    </div>
+    <div class="bh-badge" style="background:rgba(244,184,65,0.15);color:var(--bl-acc);">3 Emails · Mailchimp</div>
+  </div>
+
+  <!-- BL EMAIL 1 -->
+  <div class="email-card">
+    <div class="email-meta" style="background:var(--bl-bg);">
+      <div class="email-num" style="background:rgba(8,48,84,0.1);color:var(--bl);">BL · 01</div>
+      <div class="email-subject-block">
+        <div class="email-trigger">Trigger: Email capture at tasting room · Send: Immediately</div>
+        <div class="email-subject">Subject: You found us. Here's what to know.</div>
+      </div>
+      <div class="email-timing">Day 0<br>Welcome</div>
+    </div>
+    <div class="email-body">
+      <div class="email-preview-label">Preview text</div>
+      <div class="email-preview">A 30-year-old winery, a scientist founder, and a tasting room that never rushes a pour.</div>
+      <div class="email-copy">
+        <p>Thanks for stopping in — and for sharing your email with us.</p>
+        <p>Bel Lago has been on this piece of land since 1992. Dr. Charles Edson — PhD in viticulture and enology — started with the vineyard and built everything from there. What you tasted today came from grapes grown right here, barrel-aged longer than most Michigan wines, and poured with a story on purpose.</p>
+        <p>A few things worth knowing before your next visit:</p>
+        <p>We grow varieties most Michigan wineries don't touch — Auxerrois (awk-ser-WAH), Gewürztraminer, Siegerrebe. If you haven't tried them yet, ask next time. There's always a story behind why we grow what we grow.</p>
+        <p>Our reds spend 30 to 48 months in barrel before release. That's not typical. That's intentional. When you open a Bel Lago red, you're opening something that was made to wait.</p>
+        <p>We're SIP Certified — Sustainability in Practice — along with two other certifications. The vineyard runs the way it does because it matters to us, not because it looks good on a label.</p>
+        <p>If you have questions from today's tasting — about what you tried, what you should have tried, or what you should bring home next time — reply here. We read these.</p>
+      </div>
+      <div class="email-cta-row">
+        <div class="email-cta" style="color:var(--bl);">CTA → Plan your next visit at bellagowine.com</div>
+        <div class="email-cta-label">Secondary: Book a tasting via Tock</div>
+      </div>
+    </div>
+    <div class="email-notes">Voice check: Warm but specific. No "beautiful Northern Michigan scenery" generics. Teach something in every paragraph.</div>
+  </div>
+
+  <!-- BL EMAIL 2 -->
+  <div class="email-card">
+    <div class="email-meta" style="background:var(--bl-bg);">
+      <div class="email-num" style="background:rgba(8,48,84,0.1);color:var(--bl);">BL · 02</div>
+      <div class="email-subject-block">
+        <div class="email-trigger">Trigger: 4 days after Email 1</div>
+        <div class="email-subject">Subject: The wines worth knowing by name.</div>
+      </div>
+      <div class="email-timing">Day 4<br>Wine + Club</div>
+    </div>
+    <div class="email-body">
+      <div class="email-preview-label">Preview text</div>
+      <div class="email-preview">A guide to what makes Bel Lago different from every other tasting room on the Leelanau Peninsula.</div>
+      <div class="email-copy">
+        <p>We make wines you won't find most other places in Michigan. That's not an accident — it's the whole point.</p>
+        <p><strong>The wines worth knowing:</strong></p>
+        <p><strong>Auxerrois</strong> — awk-ser-WAH. Soft, round, honeyed. If you haven't tried it, it's the best reason to come back. We grow it because Dr. Edson believed Leelanau's climate was exactly right for it. He was correct.</p>
+        <p><strong>The barrel-aged reds</strong> — our Pinot Noir and Cab Franc spend 30 to 48 months in oak before they leave the cellar. Most Michigan reds don't come close. When you find one you love, buy more than one bottle. They develop over time.</p>
+        <p><strong>Vertical tastings</strong> — we occasionally open the same wine across multiple vintages side-by-side. It's one of the most educational things you can do in a tasting room. Ask about upcoming verticals next time you visit.</p>
+        <p>If you want to be first when allocations open — especially on the reds — the wine club is how that works. Club members get first access, pre-release pricing, and the occasional bottle that never hits the general list.</p>
+      </div>
+      <div class="email-cta-row">
+        <div class="email-cta" style="color:var(--bl);">CTA → Join the Bel Lago wine club via Vinoshipper</div>
+        <div class="email-cta-label">Secondary: Book a vertical tasting via Tock</div>
+      </div>
+    </div>
+    <div class="email-notes">Voice check: Lead with the wine, not the club. The club is introduced as access, not a subscription. Don't use the word "exclusive."</div>
+  </div>
+
+  <!-- BL EMAIL 3 -->
+  <div class="email-card" style="border-radius:0 0 4px 4px;">
+    <div class="email-meta" style="background:var(--bl-bg);">
+      <div class="email-num" style="background:rgba(8,48,84,0.1);color:var(--bl);">BL · 03</div>
+      <div class="email-subject-block">
+        <div class="email-trigger">Trigger: 10 days after Email 1</div>
+        <div class="email-subject">Subject: Four stops. One peninsula. Worth every mile.</div>
+      </div>
+      <div class="email-timing">Day 10<br>Loop</div>
+    </div>
+    <div class="email-body">
+      <div class="email-preview-label">Preview text</div>
+      <div class="email-preview">Bel Lago is just the beginning. Here's what else is out there on the Leelanau Peninsula.</div>
+      <div class="email-copy">
+        <p>You started at Bel Lago. That makes you The Root.</p>
+        <p>We're part of a four-property network called the Leelanau Loop — all on the Leelanau Peninsula, all within 25 minutes of each other, all completely different from us. That's the point.</p>
+        <p><strong>French Valley Vineyard</strong> is the outdoor one — 70 acres, live music, wine and beer and cider, a playground, and the kind of energy you can feel when you pull in. Come as you are. Stay as long as you want.</p>
+        <p><strong>Dune Bird Winery</strong> is the one you didn't expect to find in wine country. Espresso, cocktails, estate wine, and two fireplaces in a space that feels like someone actually thought about how it should feel. Their Dry Riesling just won Double Gold at the San Francisco Chronicle Wine Competition.</p>
+        <p><strong>North Farm</strong> is 180 acres of working regenerative vineyard farmland. Farmhouse lodging. Scottish Highlander cattle. Vineyard tours. The quietest and most complete experience in the portfolio.</p>
+        <p>Pick up a Loop Passport next time you're at Bel Lago. Collect all four stamps and you'll have visited something that only exists in Leelanau County.</p>
+      </div>
+      <div class="email-cta-row">
+        <div class="email-cta" style="color:var(--bl);">CTA → Learn about the Leelanau Loop at leelanauwineexperiences.com</div>
+        <div class="email-cta-label">Secondary: Book a tasting at a sister property via Tock</div>
+      </div>
+    </div>
+    <div class="email-notes">Voice check: Still Bel Lago's voice — teach and inform. Describe each property accurately. Don't oversell. The Loop should feel like a discovery, not a promotion.</div>
+  </div>
+
+
+<!-- ═══════════════════════════════════════ FRENCH VALLEY ═══════════════════════════════════════ -->
+
+  <div class="brand-header" style="background:var(--clay); color:#fff;">
+    <div class="bh-left">
+      <div class="bh-label" style="color:rgba(255,255,255,0.75);">Brand 02 · The Roam</div>
+      <div class="bh-name" style="color:#fff;">French Valley Vineyard</div>
+      <div class="bh-rule" style="color:rgba(255,255,255,0.65);">Community-forward. Casual, warm, direct. Voice: a friend who knows every good thing happening in Leelanau this weekend.</div>
+    </div>
+    <div class="bh-badge" style="background:rgba(255,255,255,0.15);color:#fff;">3 Emails · Mailchimp</div>
+  </div>
+
+  <!-- FV EMAIL 1 -->
+  <div class="email-card">
+    <div class="email-meta" style="background:var(--fv-bg);">
+      <div class="email-num" style="background:rgba(31,45,45,0.08);color:var(--fv);">FV · 01</div>
+      <div class="email-subject-block">
+        <div class="email-trigger">Trigger: Email capture at tasting room · Send: Immediately</div>
+        <div class="email-subject">Subject: Hey — glad you made it out today.</div>
+      </div>
+      <div class="email-timing">Day 0<br>Welcome</div>
+    </div>
+    <div class="email-body">
+      <div class="email-preview-label">Preview text</div>
+      <div class="email-preview">70 acres. Cold drinks. Dogs welcome. Here's the rundown.</div>
+      <div class="email-copy">
+        <p>Thanks for stopping in. Hope you found your spot and stayed longer than planned — that's usually how it goes here.</p>
+        <p>French Valley started in 2000 on what used to be a cherry farm. The idea was pretty simple: open land, a good pour, and a place where people could actually breathe for a minute. Twenty-five years later we've still got the orchard, we've added 70 acres of vines, and we put in a tasting room right next to the pavilion and the playground so nobody has to go very far for anything.</p>
+        <p>A few things to know:</p>
+        <p>We have live music — check the calendar before your next visit because the lineup changes often and some nights are worth driving for. Dogs are welcome outside. The barn is available for weddings and private events if you're ever looking for a venue in Leelanau County. And yes, we have beer and cider too — you don't have to be in a wine mood to have a good time here.</p>
+        <p>We're Leelanau's community winery — which means we show up for things around here. $2 from every bottle of Sugarloaf Red and Sugarloaf White goes to land conservation through the Leelanau Conservancy's Sugarloaf Mountain project. When you buy a bottle, something stays protected.</p>
+        <p>Come back when you can. Doors open again tomorrow at noon.</p>
+      </div>
+      <div class="email-cta-row">
+        <div class="email-cta" style="color:var(--fv);">CTA → See what's coming up at fvvineyard.com</div>
+        <div class="email-cta-label">Secondary: Check the live music calendar</div>
+      </div>
+    </div>
+    <div class="email-notes">Voice check: Casual but not sloppy. Like a warm text from a friend who wants you to know about something good. Never "we are thrilled to welcome you."</div>
+  </div>
+
+  <!-- FV EMAIL 2 -->
+  <div class="email-card">
+    <div class="email-meta" style="background:var(--fv-bg);">
+      <div class="email-num" style="background:rgba(31,45,45,0.08);color:var(--fv);">FV · 02</div>
+      <div class="email-subject-block">
+        <div class="email-trigger">Trigger: 4 days after Email 1</div>
+        <div class="email-subject">Subject: The wines with a story behind them.</div>
+      </div>
+      <div class="email-timing">Day 4<br>Wine + Club</div>
+    </div>
+    <div class="email-body">
+      <div class="email-preview-label">Preview text</div>
+      <div class="email-preview">Two bottles and why we made them — plus what to order next time you're here.</div>
+      <div class="email-copy">
+        <p>We make a lot of approachable, easy-drinking wine. That's not an accident — it's who we are. But two bottles in particular are worth knowing about.</p>
+        <p><strong>Sugarloaf Red and Sugarloaf White</strong> are made in partnership with the Leelanau Conservancy's Sugarloaf Mountain project. $2 from every bottle goes to land conservation. They're named after the mountain, they're made to be shared, and every bottle does something. If you're looking for a gift that means something around here — those are it.</p>
+        <p>Beyond those: if you weren't sure what you were in the mood for last time, the best move next visit is to just tell us. Wine mood, beer mood, cider mood, or "surprise me" — we'll sort you out.</p>
+        <p>We also ship. If you want bottles delivered instead of making the drive, Vinoshipper handles that for us. Worth knowing for the winter months.</p>
+        <p>And if you want to make sure you hear about events before they sell out — especially the bigger festival weekends — the email list is the best way to do that. You're already on it.</p>
+      </div>
+      <div class="email-cta-row">
+        <div class="email-cta" style="color:var(--fv);">CTA → Order bottles via Vinoshipper</div>
+        <div class="email-cta-label">Secondary: Check the event calendar for upcoming festivals</div>
+      </div>
+    </div>
+    <div class="email-notes">Voice check: Still warm and conversational. Lead with the wine story, not the transaction. The conservation angle is genuine — don't oversell it.</div>
+  </div>
+
+  <!-- FV EMAIL 3 -->
+  <div class="email-card" style="border-radius:0 0 4px 4px;">
+    <div class="email-meta" style="background:var(--fv-bg);">
+      <div class="email-num" style="background:rgba(31,45,45,0.08);color:var(--fv);">FV · 03</div>
+      <div class="email-subject-block">
+        <div class="email-trigger">Trigger: 10 days after Email 1</div>
+        <div class="email-subject">Subject: Three more places worth knowing on the Leelanau Peninsula.</div>
+      </div>
+      <div class="email-timing">Day 10<br>Loop</div>
+    </div>
+    <div class="email-body">
+      <div class="email-preview-label">Preview text</div>
+      <div class="email-preview">Each one is completely different. That's the whole point of the Leelanau Loop.</div>
+      <div class="email-copy">
+        <p>French Valley is The Roam. But the Leelanau Loop has four stops — and each one earns its own reason to visit.</p>
+        <p><strong>Bel Lago Winery</strong> is the educational one. Estate vineyard, guided tastings, rare varieties you probably haven't heard of. Tasting room overlooks Lake Leelanau. If you want to actually learn something about wine while you drink it — start there.</p>
+        <p><strong>Dune Bird Winery</strong> opened in 2021 and it's unlike anything else in Leelanau. Coffee and wine and cocktails, two fireplaces, a patio, and a design-forward vibe that feels like it belongs somewhere other than a country road. In the best possible way. Their Dry Riesling is Double Gold — it's genuinely worth trying.</p>
+        <p><strong>North Farm</strong> is 180 acres of working vineyard farmland with farmhouse lodging, agritourism tours, Scottish Highlander cattle, and a tasting room called Armonia. If you've ever wanted to stay somewhere that's actually a real farm — this is it.</p>
+        <p>Grab a Passport next time you're in. Four stamps and you've done something that only exists here.</p>
+      </div>
+      <div class="email-cta-row">
+        <div class="email-cta" style="color:var(--fv);">CTA → Explore the full Loop at leelanauwineexperiences.com</div>
+        <div class="email-cta-label">Secondary: Book lodging at North Farm via VRBO</div>
+      </div>
+    </div>
+    <div class="email-notes">Voice check: Still French Valley — casual, friendly, direct. Describe each property in a way that makes them sound genuinely worth visiting. Don't pitch. Just tell them what's there.</div>
+  </div>
+
+
+<!-- ═══════════════════════════════════════ DUNE BIRD ═══════════════════════════════════════ -->
+
+  <div class="brand-header" style="background:#F0EFEA; color:var(--db); border:1px solid rgba(13,13,13,0.1); border-bottom:3px solid var(--db-acc);">
+    <div class="bh-left">
+      <div class="bh-label" style="color:var(--db-olive);">Brand 03 · The Rise</div>
+      <div class="bh-name" style="color:var(--db);">Dune Bird Winery</div>
+      <div class="bh-rule" style="color:var(--mid);">Design-forward. Short sentences. Confident. Never wine-pretentious. Voice: a cool friend who knows about good things before everyone else does.</div>
+    </div>
+    <div class="bh-badge" style="background:rgba(212,152,42,0.12);color:var(--db-acc);">3 Emails · Mailchimp</div>
+  </div>
+
+  <!-- DB EMAIL 1 -->
+  <div class="email-card">
+    <div class="email-meta" style="background:var(--db-bg);">
+      <div class="email-num" style="background:rgba(13,13,13,0.07);color:var(--db);">DB · 01</div>
+      <div class="email-subject-block">
+        <div class="email-trigger">Trigger: Email capture at tasting room · Send: Immediately</div>
+        <div class="email-subject">Subject: You found us. Good instincts.</div>
+      </div>
+      <div class="email-timing">Day 0<br>Welcome</div>
+    </div>
+    <div class="email-body">
+      <div class="email-preview-label">Preview text</div>
+      <div class="email-preview">Espresso, wine, cocktails, and two fireplaces in Northport. There's more to this place than it looks.</div>
+      <div class="email-copy">
+        <p>Thanks for coming in. We hope you stayed longer than you planned.</p>
+        <p>Dune Bird opened in 2021 with a single idea: Leelanau needed a place that didn't feel like a winery. We have estate wine — including a Dry Riesling that just picked up a Double Gold at the San Francisco Chronicle Wine Competition. We also have espresso, cocktails, cider, and a menu that works morning through evening. Show up how you are. We'll handle the rest.</p>
+        <p>A few things about this place:</p>
+        <p>The fireplaces are on in fall and winter. The patio fills up fast in summer — arrive early or plan to wait a minute. We rotate seasonal drops on the wine and cocktail menu — if you want to know when something new lands, get on the drops list.</p>
+        <p>We're also triple certified for sustainability. We have Indian Runner Ducks in the vineyard for natural pest management — you might spot them if you look toward the vines. Not a petting zoo. A farm decision that works.</p>
+        <p>Come back soon. The next release is worth the stop.</p>
+      </div>
+      <div class="email-cta-row">
+        <div class="email-cta" style="color:var(--db-acc);">CTA → Join the drops list at dunebirdwinery.com</div>
+        <div class="email-cta-label">Secondary: Book an experience via Tock</div>
+      </div>
+    </div>
+    <div class="email-notes">Voice check: Short. Confident. Present tense. The brand promise lives in every line — approachable, smart, never pretentious. Do not begin with "We are so excited to welcome you."</div>
+  </div>
+
+  <!-- DB EMAIL 2 -->
+  <div class="email-card">
+    <div class="email-meta" style="background:var(--db-bg);">
+      <div class="email-num" style="background:rgba(13,13,13,0.07);color:var(--db);">DB · 02</div>
+      <div class="email-subject-block">
+        <div class="email-trigger">Trigger: 4 days after Email 1</div>
+        <div class="email-subject">Subject: Double Gold. Two cause partners. One Rosé worth knowing.</div>
+      </div>
+      <div class="email-timing">Day 4<br>Wine + Partners</div>
+    </div>
+    <div class="email-body">
+      <div class="email-preview-label">Preview text</div>
+      <div class="email-preview">The wines that do something — and the ones that just taste good.</div>
+      <div class="email-copy">
+        <p>Here's what's worth knowing about what we pour.</p>
+        <p><strong>The NV Dry Riesling</strong> picked up Double Gold at the 2026 San Francisco Chronicle Wine Competition. It's crisp, dry, mineral, and genuinely good. If you want one bottle to bring to dinner that will hold up to anything, this is it.</p>
+        <p><strong>Pink Plover Rosé</strong> is made in partnership with Friends of Sleeping Bear Dunes. $2 from every bottle goes directly to FOSB conservation work. We've also committed $15,000 over three years to the organization. A good rosé that does something real.</p>
+        <p><strong>Woolsey Red</strong> is our newest release — made in partnership with Woolsey Airport. $2 from every bottle goes to the airport renovation fund. A wine that helps keep something worth keeping in Leelanau County.</p>
+        <p>Seasonal drops hit the menu a few times a year — they're not on the website until they're ready. The drops list is the fastest way to hear about them. Worth signing up for if you like being early.</p>
+      </div>
+      <div class="email-cta-row">
+        <div class="email-cta" style="color:var(--db-acc);">CTA → Order bottles at dunebirdwinery.com</div>
+        <div class="email-cta-label">Secondary: Sign up for the drops list via Commerce7</div>
+      </div>
+    </div>
+    <div class="email-notes">Voice check: Lead with the award, earn the story. The cause partnerships are stated as facts, not pitches. Don't over-explain the conservation angle — trust the reader.</div>
+  </div>
+
+  <!-- DB EMAIL 3 -->
+  <div class="email-card" style="border-radius:0 0 4px 4px;">
+    <div class="email-meta" style="background:var(--db-bg);">
+      <div class="email-num" style="background:rgba(13,13,13,0.07);color:var(--db);">DB · 03</div>
+      <div class="email-subject-block">
+        <div class="email-trigger">Trigger: 10 days after Email 1</div>
+        <div class="email-subject">Subject: Three more stops on the Leelanau Peninsula. All worth it.</div>
+      </div>
+      <div class="email-timing">Day 10<br>Loop</div>
+    </div>
+    <div class="email-body">
+      <div class="email-preview-label">Preview text</div>
+      <div class="email-preview">You're The Rise. Here's the rest of the Leelanau Loop.</div>
+      <div class="email-copy">
+        <p>Dune Bird is one stop on a four-property loop. All on the Leelanau Peninsula. All within 25 minutes. All completely different.</p>
+        <p><strong>Bel Lago Winery</strong> is the deep end. Founded in 1992 by a PhD viticulturist. Rare cool-climate varieties. Barrel-aged reds. A tasting room overlooking Lake Leelanau where every pour comes with a story. Go when you want to actually learn something.</p>
+        <p><strong>French Valley Vineyard</strong> is the outdoor one. 70 acres. Live music. Wine, beer, cider, playground, a restored Amish barn. No reservations needed. Show up and find a spot. Dogs welcome.</p>
+        <p><strong>North Farm</strong> is 180 acres of working regenerative vineyard farmland. Armonia tasting room. Farmhouse sleeps 14. Scottish Highlander cattle. Vineyard tours. If you want to actually stay on a Leelanau Peninsula farm — this is where to do it.</p>
+        <p>Pick up a Loop Passport next time you're in. Four stops. One stamp at each. Worth doing.</p>
+      </div>
+      <div class="email-cta-row">
+        <div class="email-cta" style="color:var(--db-acc);">CTA → Plan the full Loop at leelanauwineexperiences.com</div>
+        <div class="email-cta-label">Secondary: Stay at North Farm via VRBO or Airbnb</div>
+      </div>
+    </div>
+    <div class="email-notes">Voice check: Dune Bird's voice throughout — confident, short, editorial. Describe each property with one or two punchy lines. No corporate language. No exclamation points.</div>
+  </div>
+
+
+<!-- ═══════════════════════════════════════ NORTH FARM ═══════════════════════════════════════ -->
+
+  <div class="brand-header" style="background:var(--nf); color:#fff;">
+    <div class="bh-left">
+      <div class="bh-label" style="color:var(--nf-acc);">Brand 04 · The Return</div>
+      <div class="bh-name" style="color:#fff;">North Farm</div>
+      <div class="bh-rule" style="color:rgba(255,255,255,0.55);">Land-first. Slow, specific, unhurried. Voice: a letter from someone who genuinely loves this place and wants you to understand why.</div>
+    </div>
+    <div class="bh-badge" style="background:rgba(184,149,106,0.2);color:var(--nf-acc);">3 Emails · Mailchimp</div>
+  </div>
+
+  <!-- NF EMAIL 1 -->
+  <div class="email-card">
+    <div class="email-meta" style="background:var(--nf-bg);">
+      <div class="email-num" style="background:rgba(26,20,16,0.07);color:var(--nf);">NF · 01</div>
+      <div class="email-subject-block">
+        <div class="email-trigger">Trigger: Email capture at tasting room or VRBO/Airbnb guest · Send: Immediately</div>
+        <div class="email-subject">Subject: Welcome to North Farm. Here's what this place is.</div>
+      </div>
+      <div class="email-timing">Day 0<br>Welcome</div>
+    </div>
+    <div class="email-body">
+      <div class="email-preview-label">Preview text</div>
+      <div class="email-preview">180 acres. A working vineyard. Farmhouse lodging. And a herd of Scottish Highlander cattle.</div>
+      <div class="email-copy">
+        <p>Thank you for visiting — or for staying. Either way, you've found somewhere worth knowing about.</p>
+        <p>North Farm is a working vineyard and farmhouse retreat on the Leelanau Peninsula. 180 acres of estate vineyard, pastureland, wildflower fields, and hardwood forest. The Armonia tasting room is on the property. So is a herd of Scottish Highlander cattle, an original rustic event barn, and a set of terraced vineyard plantings that Dr. Charlie Edson put in the ground in 2020 and 2021 — the last of many experiments he ran here before he passed on everything he knew to the people who farm this land now.</p>
+        <p>This property has been farmed by the Moreno family for decades. Tomas Moreno Sr. worked these vines until his passing at 82. His son Tomas Jr. manages them today with the same standard his father set. The grapes that leave North Farm go to Blake Lougheed — our winemaker, trained here by Charlie Edson — who turns them into the estate bottles poured across the Harmony Estate portfolio.</p>
+        <p>We're triple certified: SIP, MAEAP, and Great Lakes Sustainable Wine Alliance. That's not marketing. It's how the land is actually farmed.</p>
+        <p>If you have questions, or if you'd like to book a vineyard tour, reply here or visit us at northfarm-leelanau.com.</p>
+      </div>
+      <div class="email-cta-row">
+        <div class="email-cta" style="color:var(--nf-acc);">CTA → Book a vineyard tour via Tock</div>
+        <div class="email-cta-label">Secondary: Explore lodging at northfarm-leelanau.com</div>
+      </div>
+    </div>
+    <div class="email-notes">Voice check: Slow and specific. Name the people. Name the land. No "stunning views" or "unforgettable experiences." Let the facts do the work.</div>
+  </div>
+
+  <!-- NF EMAIL 2 -->
+  <div class="email-card">
+    <div class="email-meta" style="background:var(--nf-bg);">
+      <div class="email-num" style="background:rgba(26,20,16,0.07);color:var(--nf);">NF · 02</div>
+      <div class="email-subject-block">
+        <div class="email-trigger">Trigger: 4 days after Email 1</div>
+        <div class="email-subject">Subject: The wines from this land — and how to stay on it.</div>
+      </div>
+      <div class="email-timing">Day 4<br>Wine + Lodging</div>
+    </div>
+    <div class="email-body">
+      <div class="email-preview-label">Preview text</div>
+      <div class="email-preview">Estate wine from vines you can see. Farmhouse lodging that sleeps 14. Here's the full picture.</div>
+      <div class="email-copy">
+        <p>The wines poured at Armonia come from grapes grown on this property. That's worth sitting with for a moment — estate wine at the source, on the land where it started.</p>
+        <p>We grow Pinot Noir, Riesling, Chardonnay, Cabernet Franc, Merlot, and Pinot Gris on the estate. Pinot Noir was Dr. Charlie Edson's favorite variety — he planted experimental blocks here specifically to test what Leelanau's terroir could do with it. The terraced sections you can see from Armonia were his last major planting, put in the ground in 2020–2021.</p>
+        <p>If you want to understand how the wine gets from vine to bottle, book a vineyard and winery tour through Tock. It's one of the most complete agritourism experiences in Northern Michigan.</p>
+        <p><strong>The lodging:</strong> We have three options — the Farmhouse (sleeps 14), the Granary (sleeps 8), and the Dune Bird House (adjacent to Dune Bird Winery in Northport). All bookable via VRBO and Airbnb. The Farmhouse is the right choice for groups, milestones, and any occasion worth dedicating a full weekend to.</p>
+        <p>If you've stayed with us and want to come back — or if you want to be notified when dates open — reply to this email and we'll add you to the list.</p>
+      </div>
+      <div class="email-cta-row">
+        <div class="email-cta" style="color:var(--nf-acc);">CTA → Book lodging via VRBO or Airbnb</div>
+        <div class="email-cta-label">Secondary: Book a vineyard tour via Tock</div>
+      </div>
+    </div>
+    <div class="email-notes">Voice check: Specific over general. Let the Pinot Noir/Charlie story be the emotional hook. The lodging description is factual — don't make it sound like a hotel brochure.</div>
+  </div>
+
+  <!-- NF EMAIL 3 -->
+  <div class="email-card" style="border-radius:0 0 4px 4px;">
+    <div class="email-meta" style="background:var(--nf-bg);">
+      <div class="email-num" style="background:rgba(26,20,16,0.07);color:var(--nf);">NF · 03</div>
+      <div class="email-subject-block">
+        <div class="email-trigger">Trigger: 10 days after Email 1</div>
+        <div class="email-subject">Subject: North Farm is the last stop. Here are the first three.</div>
+      </div>
+      <div class="email-timing">Day 10<br>Loop</div>
+    </div>
+    <div class="email-body">
+      <div class="email-preview-label">Preview text</div>
+      <div class="email-preview">All four Leelanau Loop properties within 25 minutes of each other on the Leelanau Peninsula. Each one earns the trip.</div>
+      <div class="email-copy">
+        <p>North Farm is The Return — the final stop on the Leelanau Loop. If you've been here, you've seen what the rest of the portfolio is building toward. But the other three properties have their own reasons to visit.</p>
+        <p><strong>Bel Lago Winery</strong> is where much of this story begins. Founded by Dr. Charlie Edson — the same person who planted North Farm's terraced blocks — in 1992. Estate vineyards, barrel-aged reds, rare cool-climate varieties, and a tasting room overlooking Lake Leelanau where every pour comes with context and every question gets a real answer.</p>
+        <p><strong>French Valley Vineyard</strong> is the outdoor community gathering place — 70 acres, live music, wine and beer and cider, a tasting room next to a pavilion and playground, and a restored Amish barn for events. No reservations needed for a general visit. Drop in.</p>
+        <p><strong>Dune Bird Winery</strong> sits between Leland and Northport on the Leelanau Peninsula. Modern, design-forward, espresso and wine and cocktails under one roof. Their NV Dry Riesling won Double Gold in 2026. Worth making a stop for that alone.</p>
+        <p>Pick up a Loop Passport at any of the four properties. Four stamps, one at each stop. The whole Loop takes a day. The Leelanau Peninsula has never been more worth exploring.</p>
+      </div>
+      <div class="email-cta-row">
+        <div class="email-cta" style="color:var(--nf-acc);">CTA → Plan the full Loop at leelanauwineexperiences.com</div>
+        <div class="email-cta-label">Secondary: Book a tasting at Bel Lago via Tock</div>
+      </div>
+    </div>
+    <div class="email-notes">Voice check: Still North Farm — unhurried, specific, human. Describe each property in the same tone. The Charlie Edson thread connecting Bel Lago and North Farm is worth using here — it's a genuine through-line.</div>
+  </div>
+
+</div><!-- /body -->
+
+<div class="footer">
+  <div class="fl">Harmony Estate Wineries of Leelanau · Email Welcome Series · 12 Emails · 4 Brands</div>
+  <div class="fr">Internal Reference · Not for Distribution · 2026</div>
+</div>
+
+</body>
+</html>

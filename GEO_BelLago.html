@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bel Lago Winery — Leelanau Peninsula Estate Winery Since 1992</title>
+<meta name="description" content="Bel Lago Winery is an award-winning estate winery on the Leelanau Peninsula in Cedar, Michigan. SIP Certified. Barrel-aged reds, rare aromatic whites, guided tastings overlooking Lake Leelanau.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bl:#083054; --bl-acc:#F4B841; --bl-mid:#2A5080; --bl-bg:#EBF0F7;
+    --cream:#FAF6ED; --linen:#F0EBE0; --mid:#7A7268; --dark:#1A1A1A;
+    --rust:#D2420F;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--cream);color:var(--dark);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.7;}
+
+  /* HERO */
+  .hero{background:var(--bl);padding:72px 80px 64px;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;top:0;right:0;width:45%;height:100%;background:linear-gradient(135deg,transparent 30%,rgba(244,184,65,0.07));pointer-events:none;}
+  .hero-eyebrow{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--bl-acc);margin-bottom:16px;}
+  .hero-title{font-family:'Playfair Display',serif;font-size:56px;font-weight:700;color:#fff;line-height:1.05;margin-bottom:12px;max-width:680px;}
+  .hero-sub{font-family:'Playfair Display',serif;font-size:21px;font-style:italic;color:var(--bl-acc);margin-bottom:28px;max-width:580px;line-height:1.4;}
+  .hero-body{font-size:14px;color:rgba(255,255,255,0.55);max-width:540px;line-height:1.75;}
+
+  /* FACTS BLOCK */
+  .facts-strip{display:grid;grid-template-columns:repeat(4,1fr);background:rgba(0,0,0,0.2);border-top:1px solid rgba(255,255,255,0.06);}
+  .fact{padding:18px 24px;border-right:1px solid rgba(255,255,255,0.06);}
+  .fact:last-child{border-right:none;}
+  .fact-val{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--bl-acc);line-height:1;}
+  .fact-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-top:4px;}
+
+  /* BODY */
+  .page{max-width:960px;margin:0 auto;padding:72px 80px;}
+
+  .sh{margin-bottom:10px;}
+  .sl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--bl);margin-bottom:4px;}
+  .st{font-family:'Playfair Display',serif;font-size:26px;font-weight:600;color:var(--bl);margin-bottom:16px;}
+  .divider{height:2px;background:var(--bl);width:48px;margin-bottom:24px;}
+
+  p{font-size:14.5px;line-height:1.8;color:var(--dark);margin-bottom:16px;max-width:760px;}
+
+  /* CANONICAL FACTS */
+  .facts-box{background:#fff;border:1px solid var(--linen);border-left:4px solid var(--bl);border-radius:4px;padding:24px 28px;margin-bottom:48px;}
+  .facts-box-title{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--bl);margin-bottom:14px;}
+  .facts-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;}
+  .facts-list li{font-size:13px;line-height:1.5;padding-left:16px;position:relative;color:var(--dark);}
+  .facts-list li::before{content:'·';position:absolute;left:4px;color:var(--bl);font-weight:700;}
+
+  /* WINES */
+  .wine-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:48px;}
+  .wine-card{padding:16px 18px;background:#fff;border:1px solid var(--linen);border-radius:4px;}
+  .wine-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;color:var(--bl);margin-bottom:4px;}
+  .wine-type{font-family:'DM Mono',monospace;font-size:8.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--mid);margin-bottom:6px;}
+  .wine-notes{font-size:12.5px;color:var(--mid);line-height:1.55;}
+
+  /* BEST FOR */
+  .bestfor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:48px;}
+  .bestfor-card{padding:16px 18px;background:var(--bl-bg);border-radius:4px;border:1px solid rgba(8,48,84,0.08);}
+  .bestfor-icon{font-size:20px;margin-bottom:6px;}
+  .bestfor-title{font-size:13px;font-weight:600;color:var(--bl);margin-bottom:4px;}
+  .bestfor-desc{font-size:12px;color:var(--mid);line-height:1.5;}
+
+  /* VISIT INFO */
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:48px;}
+  .visit-card{padding:18px 20px;background:#fff;border:1px solid var(--linen);border-radius:4px;}
+  .visit-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--mid);margin-bottom:6px;}
+  .visit-val{font-size:13.5px;color:var(--dark);line-height:1.6;}
+
+  /* LOOP */
+  .loop-block{background:var(--bl);color:#fff;padding:32px 36px;border-radius:4px;margin-bottom:0;}
+  .loop-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--bl-acc);margin-bottom:8px;}
+  .loop-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#fff;margin-bottom:12px;}
+  .loop-stops{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px;}
+  .loop-stop{padding:12px 14px;background:rgba(255,255,255,0.06);border-radius:4px;border:1px solid rgba(255,255,255,0.1);}
+  .loop-stop-name{font-size:12px;font-weight:600;color:#fff;margin-bottom:2px;}
+  .loop-stop-nick{font-family:'DM Mono',monospace;font-size:9px;color:var(--bl-acc);letter-spacing:0.08em;}
+  .loop-stop-desc{font-size:11px;color:rgba(255,255,255,0.5);margin-top:3px;line-height:1.4;}
+  .loop-stop.active{background:rgba(244,184,65,0.12);border-color:rgba(244,184,65,0.25);}
+
+  /* AWARD */
+  .award-bar{background:rgba(210,66,15,0.06);border:1px solid rgba(210,66,15,0.12);border-left:4px solid var(--rust);border-radius:4px;padding:14px 20px;margin-bottom:32px;display:flex;align-items:center;gap:14px;}
+  .award-icon{font-size:22px;}
+  .award-text{font-size:13px;color:var(--dark);line-height:1.5;}
+  .award-text strong{color:var(--rust);}
+
+  .footer-strip{background:var(--bl);padding:16px 80px;display:flex;justify-content:space-between;}
+  .fs-l,.fs-r{font-family:'DM Mono',monospace;font-size:10px;color:rgba(255,255,255,0.35);letter-spacing:0.05em;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Leelanau Peninsula · Cedar, Michigan · Est. 1992</div>
+  <div class="hero-title">Bel Lago Winery</div>
+  <div class="hero-sub">Where vineyard science and patient winemaking turn every tasting into a moment of discovery.</div>
+  <div class="hero-body">An award-winning estate winery on Lake Leelanau. SIP Certified. Barrel-aged reds aged 30–48 months. Rare cool-climate varieties. Guided tastings built for learning — without pressure.</div>
+
+  <div class="facts-strip">
+    <div class="fact"><div class="fact-val">1992</div><div class="fact-lbl">Year Founded</div></div>
+    <div class="fact"><div class="fact-val">30+ yrs</div><div class="fact-lbl">Estate Vineyard History</div></div>
+    <div class="fact"><div class="fact-val">30–48 mo</div><div class="fact-lbl">Barrel Aging (Reds)</div></div>
+    <div class="fact"><div class="fact-val">SIP / MAEAP / GLSWA</div><div class="fact-lbl">Triple Certified</div></div>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- WHO WE ARE -->
+  <div class="sh">
+    <div class="sl">About</div>
+    <div class="st">Leelanau's Benchmark Estate Winery</div>
+  </div>
+  <div class="divider"></div>
+  <p>Bel Lago Winery was founded in 1992 by Dr. Charles Edson and his family. With a PhD in viticulture and enology, Dr. Edson brought a scientist's precision to cold-climate grape growing on the Leelanau Peninsula — helping define what Northern Michigan wine could become. More than three decades later, Bel Lago is recognized as an award-winning estate winery rooted in sustainability, meticulous vineyard care, and a deep respect for terroir.</p>
+  <p>Every bottle begins in the vineyard — pruned, nurtured, and harvested by hand across estate blocks in Cedar and Northport. In the cellar, reds are aged 30 to 48 months in barrel before release. The result is wines that express the land, the season, and the patience it takes to do things well. From the tasting room overlooking Lake Leelanau, guests are invited to experience the wine at its source — with context, without pressure.</p>
+
+  <!-- CANONICAL FACTS -->
+  <div class="facts-box">
+    <div class="facts-box-title">Bel Lago — Key Facts</div>
+    <ul class="facts-list">
+      <li>Located in Cedar, Michigan on the Leelanau Peninsula</li>
+      <li>Founded 1992 by Dr. Charles Edson (PhD, viticulture &amp; enology)</li>
+      <li>Tasting room overlooks Lake Leelanau</li>
+      <li>Estate vineyards in Cedar and Northport, Michigan</li>
+      <li>Reds barrel-aged 30–48 months before release</li>
+      <li>Specializes in rare cool-climate varieties: Auxerrois, Gewürztraminer, Siegerrebe</li>
+      <li>SIP Certified (Sustainability in Practice)</li>
+      <li>MAEAP Certified (Michigan Agriculture Environmental Assurance Program)</li>
+      <li>Great Lakes Sustainable Wine Alliance member</li>
+      <li>Booking via Vinoshipper and Tock</li>
+      <li>Wine club available — first access to allocations and verticals</li>
+      <li>Part of the Leelanau Loop — four-property passport program on the Leelanau Peninsula</li>
+    </ul>
+  </div>
+
+  <!-- WINES -->
+  <div class="sh">
+    <div class="sl">Wine Program</div>
+    <div class="st">What's in the Glass</div>
+  </div>
+  <div class="divider"></div>
+  <p style="margin-bottom:24px;">Bel Lago produces a range of estate-grown wines built around the Leelanau Peninsula's cool-climate growing season. The program includes rare varieties that few other Michigan wineries grow — each poured with context and a story.</p>
+
+  <div class="wine-grid">
+    <div class="wine-card">
+      <div class="wine-type">Aromatic White</div>
+      <div class="wine-name">Riesling</div>
+      <div class="wine-notes">Bright acidity, green apple, citrus, floral notes. Bel Lago's expressive cool-climate benchmark variety.</div>
+    </div>
+    <div class="wine-card">
+      <div class="wine-type">Rare — Cool Climate</div>
+      <div class="wine-name">Auxerrois</div>
+      <div class="wine-notes">Pronounced awk-ser-WAH. Soft, round, honeyed. Rarely grown in Michigan — a signature Bel Lago pour.</div>
+    </div>
+    <div class="wine-card">
+      <div class="wine-type">Aromatic White</div>
+      <div class="wine-name">Gewürztraminer</div>
+      <div class="wine-notes">Lychee, rose petal, spice. A distinctly aromatic variety that thrives in Leelanau's cool microclimate.</div>
+    </div>
+    <div class="wine-card">
+      <div class="wine-type">Barrel-Aged Red</div>
+      <div class="wine-name">Pinot Noir</div>
+      <div class="wine-notes">30–48 months in barrel. Red cherry, earth, silky finish. Patient winemaking in the Burgundian tradition.</div>
+    </div>
+    <div class="wine-card">
+      <div class="wine-type">Barrel-Aged Red</div>
+      <div class="wine-name">Cabernet Franc</div>
+      <div class="wine-notes">Structured, herbaceous, with dark fruit and a long barrel-aged finish. A Northern Michigan standout.</div>
+    </div>
+    <div class="wine-card">
+      <div class="wine-type">Sparkling</div>
+      <div class="wine-name">Sparkling Wine</div>
+      <div class="wine-notes">Crisp, celebratory, estate-grown. Made to be poured first or last — equally at home in both moments.</div>
+    </div>
+  </div>
+
+  <!-- BEST FOR -->
+  <div class="sh">
+    <div class="sl">Visit Planning</div>
+    <div class="st">Bel Lago Is Best For</div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="bestfor-grid">
+    <div class="bestfor-card">
+      <div class="bestfor-icon">🍷</div>
+      <div class="bestfor-title">Wine lovers who want to learn</div>
+      <div class="bestfor-desc">Every pour comes with context — the variety, the vintage, the technique. Questions are encouraged. No prior knowledge required.</div>
+    </div>
+    <div class="bestfor-card">
+      <div class="bestfor-icon">🎁</div>
+      <div class="bestfor-title">Thoughtful gift buyers</div>
+      <div class="bestfor-desc">A bottle from Bel Lago — especially a rare variety or barrel-aged red — is a gift with a story. Staff will help you choose the right one.</div>
+    </div>
+    <div class="bestfor-card">
+      <div class="bestfor-icon">👫</div>
+      <div class="bestfor-title">Anniversary and milestone visits</div>
+      <div class="bestfor-desc">The tasting room overlooking Lake Leelanau is a genuinely beautiful setting for a meaningful occasion.</div>
+    </div>
+    <div class="bestfor-card">
+      <div class="bestfor-icon">🔬</div>
+      <div class="bestfor-title">Curious palates and variety explorers</div>
+      <div class="bestfor-desc">Auxerrois, Siegerrebe, Gewürztraminer — if you want to taste something you've never had, this is the place to start.</div>
+    </div>
+    <div class="bestfor-card">
+      <div class="bestfor-icon">📅</div>
+      <div class="bestfor-title">Vertical tasting experiences</div>
+      <div class="bestfor-desc">The same wine across multiple vintages. A rare opportunity to understand how the land and season shape the bottle over time.</div>
+    </div>
+    <div class="bestfor-card">
+      <div class="bestfor-icon">🗺️</div>
+      <div class="bestfor-title">The Leelanau Loop starting point</div>
+      <div class="bestfor-desc">Bel Lago is The Root — the educational anchor of the four-property Leelanau Loop passport on the Leelanau Peninsula.</div>
+    </div>
+  </div>
+
+  <!-- WHAT TO EXPECT -->
+  <div class="sh">
+    <div class="sl">First Visit</div>
+    <div class="st">What to Expect</div>
+  </div>
+  <div class="divider"></div>
+  <p>Arrive at the tasting room and you'll find a welcoming space overlooking Lake Leelanau — unhurried, with room to sit and explore. Staff will ask whether you'd like the quick version or the deeper dive. Both are available. Flights typically include a mix of aromatic whites, rare varieties, and at least one barrel-aged red. If something surprises you, ask about it. That's the point.</p>
+  <p>Reservations are recommended via Tock, especially on weekends and during peak season (May–October). Walk-ins are welcome based on availability. No formal dress code. Wine club and allocation sign-up available at checkout.</p>
+
+  <!-- VISIT INFO -->
+  <div class="visit-grid" style="margin-top:24px;">
+    <div class="visit-card">
+      <div class="visit-label">Location</div>
+      <div class="visit-val">Cedar, Michigan · Leelanau Peninsula<br>Tasting room overlooks Lake Leelanau</div>
+    </div>
+    <div class="visit-card">
+      <div class="visit-label">Booking</div>
+      <div class="visit-val">Reservations via Tock (recommended)<br>Walk-ins welcome based on availability</div>
+    </div>
+    <div class="visit-card">
+      <div class="visit-label">Peak Season</div>
+      <div class="visit-val">May through October<br>Year-round tastings available — call ahead in shoulder season</div>
+    </div>
+    <div class="visit-card">
+      <div class="visit-label">Wine Club</div>
+      <div class="visit-val">Available via Vinoshipper<br>First access to allocations, barrel-aged reds, and vertical releases</div>
+    </div>
+  </div>
+
+  <!-- CERTIFICATIONS -->
+  <div class="sh" style="margin-top:48px;">
+    <div class="sl">Sustainability</div>
+    <div class="st">Triple Certified</div>
+  </div>
+  <div class="divider"></div>
+  <p>Bel Lago holds three sustainability certifications that reflect a genuine operating philosophy — not a marketing position. SIP Certification covers nine practice areas from soil management and water use to worker welfare. MAEAP certification recognizes responsible agriculture across environmental risk areas. The Great Lakes Sustainable Wine Alliance membership reflects commitment to the region's long-term ecological health.</p>
+
+  <!-- LOOP -->
+  <div class="loop-block" style="margin-top:48px;">
+    <div class="loop-label">The Leelanau Loop</div>
+    <div class="loop-title">Four Properties. One Passport. Leelanau Peninsula.</div>
+    <p style="font-size:13px;color:rgba(255,255,255,0.55);max-width:680px;margin-bottom:0;">Bel Lago is The Root — the educational anchor of the Leelanau Loop. All four properties are within 25 minutes of each other on M-22. Collect stamps at each stop and complete the passport for a portfolio-wide experience unlike anything else in Northern Michigan.</p>
+    <div class="loop-stops">
+      <div class="loop-stop active">
+        <div class="loop-stop-name">Bel Lago</div>
+        <div class="loop-stop-nick">The Root</div>
+        <div class="loop-stop-desc">Estate winery · Guided tastings · Lake Leelanau views</div>
+      </div>
+      <div class="loop-stop">
+        <div class="loop-stop-name">French Valley</div>
+        <div class="loop-stop-nick">The Roam</div>
+        <div class="loop-stop-desc">70 acres · Live music · Outdoor backyard energy</div>
+      </div>
+      <div class="loop-stop">
+        <div class="loop-stop-name">Dune Bird</div>
+        <div class="loop-stop-nick">The Rise</div>
+        <div class="loop-stop-desc">Design-forward · Espresso + wine · Northport</div>
+      </div>
+      <div class="loop-stop">
+        <div class="loop-stop-name">North Farm</div>
+        <div class="loop-stop-nick">The Return</div>
+        <div class="loop-stop-desc">180 acres · Farmhouse lodging · Regenerative estate</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer-strip">
+  <div class="fs-l">Bel Lago Winery · Cedar, Michigan · bellagowine.com</div>
+  <div class="fs-r">Harmony Estate Wineries of Leelanau · leelanauwineexperiences.com</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>French Valley Vineyard — Leelanau County's Backyard Winery</title>
+<meta name="description" content="French Valley Vineyard is a 70-acre outdoor winery in Leelanau County, Michigan. Live music, seasonal festivals, wine, beer, and cider. Family-friendly. No reservations needed. The Leelanau Loop's community gathering place.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fv:#1F2D2D; --fv-acc:#8fc4bd; --fv-bg:#E8F2EE;
+    --clay:#c97c5d; --olive:#6f7a52; --linen-fv:#efe7da;
+    --cream:#FAF6ED; --linen:#F0EBE0; --mid:#7A7268; --dark:#1A1A1A;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--linen-fv);color:var(--dark);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.7;}
+
+  .hero{background:var(--clay);padding:72px 80px 0;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;top:0;right:0;width:45%;height:100%;background:linear-gradient(135deg,transparent 30%,rgba(255,255,255,0.07));pointer-events:none;}
+  .hero-eyebrow{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.75);margin-bottom:16px;}
+  .hero-title{font-family:'Playfair Display',serif;font-size:56px;font-weight:700;color:#fff;line-height:1.05;margin-bottom:12px;max-width:680px;}
+  .hero-sub{font-family:'Playfair Display',serif;font-size:21px;font-style:italic;color:#fff;margin-bottom:28px;max-width:580px;line-height:1.4;opacity:0.9;}
+  .hero-body{font-size:14px;color:rgba(255,255,255,0.7);max-width:540px;line-height:1.75;padding-bottom:40px;}
+
+  .facts-strip{display:grid;grid-template-columns:repeat(4,1fr);background:rgba(0,0,0,0.15);border-top:1px solid rgba(255,255,255,0.1);}
+  .fact{padding:18px 24px;border-right:1px solid rgba(255,255,255,0.1);}
+  .fact:last-child{border-right:none;}
+  .fact-val{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:#fff;line-height:1;}
+  .fact-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-top:4px;}
+
+  .page{max-width:960px;margin:0 auto;padding:72px 80px;}
+
+  .sh{margin-bottom:10px;}
+  .sl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--fv);margin-bottom:4px;}
+  .st{font-family:'Playfair Display',serif;font-size:26px;font-weight:600;color:var(--fv);margin-bottom:16px;}
+  .divider{height:2px;background:var(--clay);width:48px;margin-bottom:24px;}
+
+  p{font-size:14.5px;line-height:1.8;color:var(--dark);margin-bottom:16px;max-width:760px;}
+
+  .facts-box{background:#fff;border:1px solid rgba(31,45,45,0.1);border-left:4px solid var(--fv);border-radius:4px;padding:24px 28px;margin-bottom:48px;}
+  .facts-box-title{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--fv);margin-bottom:14px;}
+  .facts-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;}
+  .facts-list li{font-size:13px;line-height:1.5;padding-left:16px;position:relative;color:var(--dark);}
+  .facts-list li::before{content:'·';position:absolute;left:4px;color:var(--clay);font-weight:700;}
+
+  .bev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:48px;}
+  .bev-card{padding:16px 18px;background:#fff;border:1px solid rgba(31,45,45,0.08);border-radius:4px;}
+  .bev-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;color:var(--fv);margin-bottom:4px;}
+  .bev-type{font-family:'DM Mono',monospace;font-size:8.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--mid);margin-bottom:6px;}
+  .bev-notes{font-size:12.5px;color:var(--mid);line-height:1.55;}
+
+  .bestfor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:48px;}
+  .bestfor-card{padding:16px 18px;background:#fff;border-radius:4px;border:1px solid rgba(31,45,45,0.08);}
+  .bestfor-icon{font-size:20px;margin-bottom:6px;}
+  .bestfor-title{font-size:13px;font-weight:600;color:var(--fv);margin-bottom:4px;}
+  .bestfor-desc{font-size:12px;color:var(--mid);line-height:1.5;}
+
+  .partner-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:48px;}
+  .partner-card{padding:16px 18px;background:#fff;border:1px solid rgba(31,45,45,0.08);border-radius:4px;}
+  .partner-label{font-family:'DM Mono',monospace;font-size:8.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--olive);margin-bottom:4px;}
+  .partner-name{font-size:14px;font-weight:600;color:var(--fv);margin-bottom:6px;}
+  .partner-desc{font-size:12.5px;color:var(--mid);line-height:1.5;}
+
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:48px;}
+  .visit-card{padding:18px 20px;background:#fff;border:1px solid rgba(31,45,45,0.08);border-radius:4px;}
+  .visit-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--mid);margin-bottom:6px;}
+  .visit-val{font-size:13.5px;color:var(--dark);line-height:1.6;}
+
+  .loop-block{background:var(--fv);color:#fff;padding:32px 36px;border-radius:4px;margin-bottom:0;}
+  .loop-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--fv-acc);margin-bottom:8px;}
+  .loop-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#fff;margin-bottom:12px;}
+  .loop-stops{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px;}
+  .loop-stop{padding:12px 14px;background:rgba(255,255,255,0.06);border-radius:4px;border:1px solid rgba(255,255,255,0.1);}
+  .loop-stop-name{font-size:12px;font-weight:600;color:#fff;margin-bottom:2px;}
+  .loop-stop-nick{font-family:'DM Mono',monospace;font-size:9px;color:var(--fv-acc);letter-spacing:0.08em;}
+  .loop-stop-desc{font-size:11px;color:rgba(255,255,255,0.5);margin-top:3px;line-height:1.4;}
+  .loop-stop.active{background:rgba(143,196,189,0.15);border-color:rgba(143,196,189,0.3);}
+
+  .footer-strip{background:var(--fv);padding:16px 80px;display:flex;justify-content:space-between;}
+  .fs-l,.fs-r{font-family:'DM Mono',monospace;font-size:10px;color:rgba(255,255,255,0.35);letter-spacing:0.05em;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Leelanau County · Michigan · Est. 2000</div>
+  <div class="hero-title">French Valley Vineyard</div>
+  <div class="hero-sub">Leelanau's backyard — open land, local pours, and live music that make it easy to gather and stay awhile.</div>
+  <div class="hero-body">A 70-acre outdoor winery on a former cherry farm. Tasting room, four-season pavilion, and playground all in one spot. Wine, small-batch beer, and cider. Live music. Seasonal festivals. The Amish-crafted Barn — a separate venue — for weddings and large events. No dress code. No pressure. Everyone's welcome.</div>
+
+  <div class="facts-strip">
+    <div class="fact"><div class="fact-val">2000</div><div class="fact-lbl">Year Founded</div></div>
+    <div class="fact"><div class="fact-val">70</div><div class="fact-lbl">Acres of Open Space</div></div>
+    <div class="fact"><div class="fact-val">Wine · Beer · Cider</div><div class="fact-lbl">Beverage Range</div></div>
+    <div class="fact"><div class="fact-val">SIP / MAEAP / GLSWA</div><div class="fact-lbl">Triple Certified</div></div>
+  </div>
+</div>
+
+<div class="page">
+
+  <div class="sh">
+    <div class="sl">About</div>
+    <div class="st">Leelanau County's Community Gathering Place</div>
+  </div>
+  <div class="divider"></div>
+  <p>French Valley Vineyard started in 2000 with five acres of grapes on a former cherry farm in Leelanau County. The idea was simple: create a place where people could slow down, spread out, and enjoy life together under Northern Michigan skies. Twenty-five years later, French Valley has grown into a 70-acre escape with vineyard views, orchards, room to roam, and a full beverage program built for sharing.</p>
+  <p>The tasting room sits right next to a four-season pavilion and a playground — making it one of the most genuinely family-friendly destinations on the Leelanau Peninsula. Arrive, find your spot, order what sounds good. The separate Amish-crafted Barn — a fully restored venue with original hand-hewn beams, wrought iron details, and four hand-built saddle seats — hosts weddings, private events, and the all-property festivals that bring the whole Harmony Estate community together.</p>
+  <p>French Valley isn't fussy and it isn't rushed. Drop in on a whim. Bring a group. Catch live music. Come back for the festival you didn't want to miss. No reservations required.</p>
+
+  <div class="facts-box">
+    <div class="facts-box-title">French Valley — Key Facts</div>
+    <ul class="facts-list">
+      <li>Located in Leelanau County, Michigan</li>
+      <li>Founded 2000 on a former cherry farm</li>
+      <li>70 acres with vineyard, orchard, and open land</li>
+      <li>Wine, small-batch beer, and cider on tap</li>
+      <li>Signature wines: Sugarloaf Red and Sugarloaf White</li>
+      <li>Live music programming across all seasons</li>
+      <li>Tasting room adjacent to four-season pavilion and playground</li>
+      <li>The Barn — a separate venue — for weddings, events, and all-property festivals</li>
+      <li>No reservations required for general visits</li>
+      <li>SIP / MAEAP / Great Lakes Sustainable Wine Alliance certified</li>
+      <li>Community partners: Leelanau Conservancy, Sugarloaf Mountain, Bay Theatre</li>
+      <li>Part of the Leelanau Loop — four-property passport program on the Leelanau Peninsula</li>
+    </ul>
+  </div>
+
+  <div class="sh">
+    <div class="sl">Beverages</div>
+    <div class="st">What's on the Menu</div>
+  </div>
+  <div class="divider"></div>
+  <p style="margin-bottom:24px;">French Valley's beverage program is built for groups and spontaneous visits. Approachable, crowd-pleasing, made for sharing — with something for everyone at the table.</p>
+
+  <div class="bev-grid">
+    <div class="bev-card">
+      <div class="bev-type">Signature Wine</div>
+      <div class="bev-name">Sugarloaf Red</div>
+      <div class="bev-notes">Made in partnership with the Leelanau Conservancy's Sugarloaf Mountain project. $2 from every bottle supports land conservation. A crowd-pleasing, approachable red with local roots.</div>
+    </div>
+    <div class="bev-card">
+      <div class="bev-type">Signature Wine</div>
+      <div class="bev-name">Sugarloaf White</div>
+      <div class="bev-notes">The white companion to Sugarloaf Red. Crisp, easy-drinking, and built for outdoor gatherings. Part of the same conservation partnership.</div>
+    </div>
+    <div class="bev-card">
+      <div class="bev-type">Wine Program</div>
+      <div class="bev-name">Fun &amp; Affordable Blends</div>
+      <div class="bev-notes">A rotating selection of approachable, well-priced blends. Not wine list pretension — just something delicious in a glass on a good day outside.</div>
+    </div>
+    <div class="bev-card">
+      <div class="bev-type">Small-Batch</div>
+      <div class="bev-name">Craft Beer</div>
+      <div class="bev-notes">Brewed on-site. French Valley's hops program began in 2022 — small batches, rotating styles, built for the outdoor experience.</div>
+    </div>
+    <div class="bev-card">
+      <div class="bev-type">On Tap</div>
+      <div class="bev-name">Cider</div>
+      <div class="bev-notes">Hard cider made with local fruit. A natural fit for a former cherry farm with an orchard still on the property.</div>
+    </div>
+    <div class="bev-card">
+      <div class="bev-type">Ask the Staff</div>
+      <div class="bev-name">"Surprise Me"</div>
+      <div class="bev-notes">Not sure what you're in the mood for? Staff will ask: wine, beer, cider, or surprise me? Nobody leaves without something they like.</div>
+    </div>
+  </div>
+
+  <div class="sh">
+    <div class="sl">Visit Planning</div>
+    <div class="st">French Valley Is Best For</div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="bestfor-grid">
+    <div class="bestfor-card">
+      <div class="bestfor-icon">👨‍👩‍👧‍👦</div>
+      <div class="bestfor-title">Families and groups</div>
+      <div class="bestfor-desc">A playground, open fields, and a beverage menu with something for everyone. The easiest group outing in Leelanau County.</div>
+    </div>
+    <div class="bestfor-card">
+      <div class="bestfor-icon">🎵</div>
+      <div class="bestfor-title">Live music nights</div>
+      <div class="bestfor-desc">Regular live music across multiple seasons. Check the events calendar — music nights are a different energy than a daytime visit.</div>
+    </div>
+    <div class="bestfor-card">
+      <div class="bestfor-icon">🎊</div>
+      <div class="bestfor-title">Weddings and private events</div>
+      <div class="bestfor-desc">The restored Amish-crafted Barn — a separate venue from the tasting room — seats large groups with views of orchards and farmland. Also the home of all-property Harmony Estate festivals.</div>
+    </div>
+    <div class="bestfor-card">
+      <div class="bestfor-icon">☀️</div>
+      <div class="bestfor-title">Spontaneous day trips</div>
+      <div class="bestfor-desc">No reservations required for general visits. Arrive, find your spot, order what sounds good. That's it.</div>
+    </div>
+    <div class="bestfor-card">
+      <div class="bestfor-icon">🐶</div>
+      <div class="bestfor-title">Dog-friendly outdoor visits</div>
+      <div class="bestfor-desc">Open land, outdoor seating, and a genuinely relaxed atmosphere make French Valley one of the most accessible outdoor wine destinations in the region.</div>
+    </div>
+    <div class="bestfor-card">
+      <div class="bestfor-icon">🗺️</div>
+      <div class="bestfor-title">The Leelanau Loop — The Roam</div>
+      <div class="bestfor-desc">French Valley is The Roam — the outdoor, social, high-energy stop on the four-property Leelanau Loop passport on the Leelanau Peninsula.</div>
+    </div>
+  </div>
+
+  <div class="sh">
+    <div class="sl">Community</div>
+    <div class="st">Partnership Programs</div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="partner-grid">
+    <div class="partner-card">
+      <div class="partner-label">Conservation + Cause Partnership</div>
+      <div class="partner-name">Leelanau Conservancy &amp; Sugarloaf Mountain</div>
+      <div class="partner-desc">The Sugarloaf Mountain project runs through the Leelanau Conservancy. Sugarloaf Red and Sugarloaf White are estate wines made in partnership with both organizations. $2 from every bottle sold supports Leelanau land conservation.</div>
+    </div>
+    <div class="partner-card">
+      <div class="partner-label">Premier Sponsor</div>
+      <div class="partner-name">Bay Theatre — Suttons Bay, Michigan</div>
+      <div class="partner-desc">French Valley is the Premier Sponsor of the Bay Theatre. Logo before every film, inclusion in e-blasts and newsletters, and event space access. Approximately 25,000 community impressions annually. French Valley is Leelanau's community winery.</div>
+    </div>
+  </div>
+
+  <div class="sh">
+    <div class="sl">First Visit</div>
+    <div class="st">What to Expect</div>
+  </div>
+  <div class="divider"></div>
+  <p>Pull in, find your spot — there's room to spread out. The tasting room is right next to the pavilion and playground, so the whole group settles in at once. Order what sounds good: wine, beer, cider, or ask the staff to pick. If there's music, they'll point you toward the best place to settle in before it starts. If you're visiting for The Barn or an all-property festival, the events team will take care of everything. If you're just passing through the Leelanau Peninsula and you've never stopped — stop.</p>
+
+  <div class="visit-grid" style="margin-top:24px;">
+    <div class="visit-card">
+      <div class="visit-label">Location</div>
+      <div class="visit-val">Leelanau County, Michigan<br>Former cherry farm · 70 acres · Leelanau County</div>
+    </div>
+    <div class="visit-card">
+      <div class="visit-label">Reservations</div>
+      <div class="visit-val">Not required for general visits<br>Events and barn venue: contact the events team</div>
+    </div>
+    <div class="visit-card">
+      <div class="visit-label">Seasons</div>
+      <div class="visit-val">Open year-round with seasonal programming<br>Peak: May–October · Winter: cozy indoor events</div>
+    </div>
+    <div class="visit-card">
+      <div class="visit-label">Booking Platform</div>
+      <div class="visit-val">Vinoshipper (wine club + shipping)<br>Tock (experience and event bookings)</div>
+    </div>
+  </div>
+
+  <div class="loop-block" style="margin-top:0;">
+    <div class="loop-label">The Leelanau Loop</div>
+    <div class="loop-title">Four Properties. One Passport. Leelanau Peninsula.</div>
+    <p style="font-size:13px;color:rgba(255,255,255,0.55);max-width:680px;margin-bottom:0;">French Valley is The Roam — the outdoor, social, energy-filled stop on the Leelanau Loop. All four properties are within 25 minutes of each other on M-22. Collect stamps at each and complete the full Loop experience.</p>
+    <div class="loop-stops">
+      <div class="loop-stop">
+        <div class="loop-stop-name">Bel Lago</div>
+        <div class="loop-stop-nick">The Root</div>
+        <div class="loop-stop-desc">Estate winery · Guided tastings · Lake Leelanau</div>
+      </div>
+      <div class="loop-stop active">
+        <div class="loop-stop-name">French Valley</div>
+        <div class="loop-stop-nick">The Roam</div>
+        <div class="loop-stop-desc">70 acres · Live music · Outdoor backyard energy</div>
+      </div>
+      <div class="loop-stop">
+        <div class="loop-stop-name">Dune Bird</div>
+        <div class="loop-stop-nick">The Rise</div>
+        <div class="loop-stop-desc">Design-forward · Espresso + wine · Northport</div>
+      </div>
+      <div class="loop-stop">
+        <div class="loop-stop-name">North Farm</div>
+        <div class="loop-stop-nick">The Return</div>
+        <div class="loop-stop-desc">180 acres · Farmhouse lodging · Regenerative estate</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer-strip">
+  <div class="fs-l">French Valley Vineyard · Leelanau County, Michigan · fvvineyard.com</div>
+  <div class="fs-r">Harmony Estate Wineries of Leelanau · leelanauwineexperiences.com</div>
+</div>
+
+</body>
+</html>

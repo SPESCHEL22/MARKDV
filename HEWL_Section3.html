@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEWL Marketing Plan — Section 3: The Four Lanes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:    #1B2A4A;
+    --teal:    #2E8B8B;
+    --gold:    #B8973A;
+    --cream:   #FAF6ED;
+    --linen:   #F0EBE0;
+    --mid:     #7A7268;
+    --dark:    #1A1A1A;
+
+    --bl:      #083054;
+    --bl-acc:  #F4BB41;
+    --bl-bg:   #EBF0F7;
+
+    --fv:      #1F2D2D;
+    --fv-acc:  #8FC4BD;
+    --fv-bg:   #E8F2EE;
+
+    --db:      #0D0D0D;
+    --db-acc:  #D4982A;
+    --db-bg:   #F7F6EC;
+
+    --nf:      #1A1410;
+    --nf-acc:  #B8956A;
+    --nf-bg:   #F2EDE4;
+
+    --lane-a:  #1B2A4A;
+    --lane-b:  #2E6B3E;
+    --lane-c:  #6B3E2E;
+    --lane-d:  #3E2E6B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--navy);
+    padding: 56px 72px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(135deg, transparent 30%, rgba(184,151,58,0.06) 100%);
+    pointer-events: none;
+  }
+
+  .header-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 46px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    max-width: 600px;
+  }
+
+  .header-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--gold);
+    margin-bottom: 28px;
+  }
+
+  .header-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    font-weight: 300;
+    max-width: 580px;
+    line-height: 1.7;
+  }
+
+  /* ── LANE OVERVIEW STRIP ── */
+  .lane-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    margin-top: 32px;
+  }
+
+  .lane-chip {
+    padding: 16px 20px;
+    border-right: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .lane-chip:last-child { border-right: none; }
+
+  .lane-chip-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+
+  .lane-chip-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .lane-chip-desc {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    font-weight: 300;
+  }
+
+  /* ── BODY ── */
+  .body {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 64px 72px;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--teal);
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    white-space: nowrap;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .section-desc {
+    font-size: 13px;
+    color: var(--mid);
+    font-style: italic;
+    margin-bottom: 32px;
+    line-height: 1.7;
+    max-width: 800px;
+  }
+
+  /* ── TWO-PANEL COMPARISON ── */
+  .comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-bottom: 48px;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .comparison-panel {
+    padding: 28px 28px;
+  }
+
+  .comparison-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .comparison-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .comparison-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .comparison-list li {
+    font-size: 13px;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    line-height: 1.5;
+    padding-left: 16px;
+    position: relative;
+  }
+  .comparison-list li:last-child { border-bottom: none; }
+
+  .comparison-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    opacity: 0.35;
+    font-size: 11px;
+  }
+
+  /* ── LANE BLOCKS ── */
+  .lane-block {
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 40px;
+    border: 1px solid var(--linen);
+  }
+
+  .lane-block-header {
+    padding: 24px 32px 20px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .lane-letter-badge {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1;
+    opacity: 0.9;
+  }
+
+  .lane-header-text {}
+
+  .lane-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .lane-tagline {
+    font-size: 13px;
+    opacity: 0.7;
+    font-weight: 300;
+    line-height: 1.5;
+    max-width: 480px;
+  }
+
+  .lane-revenue-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+
+  .lane-block-body {
+    padding: 24px 32px 28px;
+  }
+
+  .lane-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .lane-card {
+    padding: 14px 16px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.7);
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .lane-card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 6px;
+  }
+
+  .lane-card-content {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--dark);
+  }
+
+  .lane-card-content li {
+    list-style: none;
+    padding: 2px 0 2px 14px;
+    position: relative;
+  }
+  .lane-card-content li::before {
+    content: '·';
+    position: absolute;
+    left: 4px;
+    color: var(--mid);
+  }
+
+  /* ── TACTICS LIST ── */
+  .tactics-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .tactic-item {
+    font-size: 12px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.4;
+  }
+
+  .tactic-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  /* ── BRAND DIFFERENTIATION TABLE ── */
+  .diff-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 48px;
+    font-size: 12px;
+  }
+
+  .diff-table thead tr {
+    background: var(--navy);
+  }
+
+  .diff-table thead th {
+    padding: 10px 14px;
+    text-align: left;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    font-weight: 400;
+  }
+
+  .diff-table tbody tr:nth-child(odd) {
+    background: rgba(240,235,224,0.3);
+  }
+
+  .diff-table tbody td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--linen);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .diff-table .row-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    color: var(--mid);
+    text-transform: uppercase;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* ── HANDOFF BLOCKS ── */
+  .handoff-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0;
+    margin-bottom: 40px;
+    align-items: stretch;
+  }
+
+  .handoff-from, .handoff-to {
+    padding: 22px 24px;
+    border-radius: 4px;
+  }
+
+  .handoff-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    font-size: 24px;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .handoff-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    opacity: 0.6;
+  }
+
+  .handoff-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .handoff-body {
+    font-size: 12px;
+    line-height: 1.6;
+    opacity: 0.8;
+  }
+
+  /* ── STAFF SCRIPTS ── */
+  .script-block {
+    margin-bottom: 40px;
+  }
+
+  .script-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 10px;
+  }
+
+  .script-line {
+    background: rgba(255,255,255,0.6);
+    border: 1px solid var(--linen);
+    border-left: 3px solid var(--teal);
+    padding: 10px 16px;
+    border-radius: 0 4px 4px 0;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--dark);
+    line-height: 1.5;
+  }
+
+  .script-context {
+    font-size: 11px;
+    color: var(--mid);
+    font-style: normal;
+    margin-top: 3px;
+    font-style: normal;
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: var(--navy);
+    color: #fff;
+    padding: 28px 36px;
+    border-radius: 4px;
+    margin-bottom: 48px;
+  }
+
+  .callout-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .callout-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  .callout-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.75;
+    max-width: 780px;
+  }
+
+  /* ── METRIC STRIP ── */
+  .metric-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border: 1px solid var(--linen);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 48px;
+  }
+
+  .metric-cell {
+    padding: 20px 18px;
+    background: #fff;
+    border-right: 1px solid var(--linen);
+    text-align: center;
+  }
+  .metric-cell:last-child { border-right: none; }
+
+  .metric-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .metric-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 6px;
+  }
+
+  .metric-desc {
+    font-size: 11px;
+    color: var(--mid);
+    line-height: 1.4;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--navy);
+    padding: 18px 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-left, .footer-right {
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  .inline-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 8px;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<div class="header">
+  <div class="header-eyebrow">Harmony Estate Wineries of Leelanau · Marketing Plan · Section 3 of 6</div>
+  <div class="header-title">The Four Lanes</div>
+  <div class="header-subtitle">How we organize around how customers buy.</div>
+  <div class="header-desc">The lane framework is the structural engine behind every tactic in this plan. Lanes are not locations — they are customer behaviors. A guest moving from a first visit to a wine club membership is moving from Lane A to Lane B. Understanding that movement is how we grow.</div>
+
+  <div class="lane-strip">
+    <div class="lane-chip">
+      <div class="lane-chip-letter" style="color:#F4BB41;">A</div>
+      <div class="lane-chip-name">Onsite</div>
+      <div class="lane-chip-desc">Tasting room experience + purchase</div>
+    </div>
+    <div class="lane-chip">
+      <div class="lane-chip-letter" style="color:#8FC4BD;">B</div>
+      <div class="lane-chip-name">Relationships</div>
+      <div class="lane-chip-desc">Club, events, lodging, email</div>
+    </div>
+    <div class="lane-chip">
+      <div class="lane-chip-letter" style="color:#D4982A;">C</div>
+      <div class="lane-chip-name">Offsite</div>
+      <div class="lane-chip-desc">Wholesale, distribution, Fennville</div>
+    </div>
+    <div class="lane-chip">
+      <div class="lane-chip-letter" style="color:#B8956A;">D</div>
+      <div class="lane-chip-name">B2B</div>
+      <div class="lane-chip-desc">Custom crush, grapes, services</div>
+    </div>
+  </div>
+</div>
+
+<div class="body">
+
+  <!-- ══ 3.1 WHY LANES ══ -->
+  <div class="section-header">
+    <div class="section-label">3.1</div>
+    <div class="section-title">Why Lanes, Not Locations</div>
+  </div>
+  <p class="section-desc">Most wineries organize their marketing around where they are. We organize it around how customers buy. That shift changes everything — from what we measure to how we staff to where we spend money.</p>
+
+  <div class="comparison" style="margin-bottom:48px;">
+    <div class="comparison-panel" style="background:rgba(122,114,104,0.07);">
+      <div class="comparison-label" style="color:var(--mid);">The Old Way — Organized by Location</div>
+      <div class="comparison-title" style="color:var(--mid);">"Which winery should we market this month?"</div>
+      <ul class="comparison-list">
+        <li>Each property competes for budget and attention</li>
+        <li>Guest is treated as a one-property customer</li>
+        <li>Marketing reacts to what's happening at each location</li>
+        <li>Success = traffic to a specific tasting room</li>
+        <li>No system to move a guest deeper into the portfolio</li>
+        <li>Revenue is transactional and single-visit</li>
+      </ul>
+    </div>
+    <div class="comparison-panel" style="background:rgba(27,42,74,0.06);">
+      <div class="comparison-label" style="color:var(--navy);">The Lane Way — Organized by Behavior</div>
+      <div class="comparison-title" style="color:var(--navy);">"Which lane is this guest in — and what's their next step?"</div>
+      <ul class="comparison-list">
+        <li>All four properties feed one shared growth engine</li>
+        <li>Guest is treated as a portfolio customer with a journey</li>
+        <li>Marketing is proactive — built around natural progressions</li>
+        <li>Success = moving guests from Lane A toward Lane B and beyond</li>
+        <li>Every interaction has a clear next step built in</li>
+        <li>Revenue compounds: club + bottles + events + lodging + referrals</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══ 3.2 LANE A ══ -->
+  <div class="section-header">
+    <div class="section-label">3.2</div>
+    <div class="section-title">Lane A — Onsite</div>
+  </div>
+  <p class="section-desc">The entry point. Every guest starts here. Lane A is everything that happens during a visit — the experience, the purchase, the impression that determines whether they ever come back.</p>
+
+  <div class="lane-block">
+    <div class="lane-block-header" style="background:var(--navy); color:#fff;">
+      <div class="lane-letter-badge" style="color:var(--bl-acc);">A</div>
+      <div class="lane-header-text">
+        <div class="lane-name" style="color:#fff;">Onsite</div>
+        <div class="lane-tagline">People come to us. This is where the story starts — and where we decide if there's a next chapter.</div>
+      </div>
+      <div class="lane-revenue-badge" style="background:rgba(244,187,65,0.15); color:var(--bl-acc);">Tasting Room Revenue</div>
+    </div>
+
+    <div class="lane-block-body" style="background:#fff;">
+      <div class="lane-grid">
+        <div class="lane-card">
+          <div class="lane-card-label">Revenue Buckets</div>
+          <div class="lane-card-content">
+            <ul>
+              <li>Tasting fees</li>
+              <li>Bottle sales (single + case)</li>
+              <li>Merchandise + gifts</li>
+              <li>Guided experience upgrades</li>
+              <li>Food + pairing add-ons</li>
+            </ul>
+          </div>
+        </div>
+        <div class="lane-card">
+          <div class="lane-card-label">Key Tactics</div>
+          <div class="lane-card-content">
+            <ul>
+              <li>Local SEO + Google Business optimization</li>
+              <li>Print materials + wayfinding on the Leelanau Peninsula</li>
+              <li>Real-time review generation</li>
+              <li>Geo-fencing ads for nearby visitors</li>
+              <li>Upsell scripts for staff at point of pour</li>
+            </ul>
+          </div>
+        </div>
+        <div class="lane-card">
+          <div class="lane-card-label">The Lane A Standard</div>
+          <div class="lane-card-content">Every guest leaves with three things: a purchase, a contact captured, and a clear next step offered. No exceptions. The visit ends with an invitation — not a receipt.</div>
+        </div>
+      </div>
+
+      <!-- brand differentiation in Lane A -->
+      <div class="inline-label" style="margin-top:8px;">Same Lane A — Four Completely Different Experiences</div>
+      <table class="diff-table" style="margin-bottom:8px;">
+        <thead>
+          <tr>
+            <th style="width:16%;">Brand</th>
+            <th style="width:21%;">Atmosphere</th>
+            <th style="width:21%;">Service Style</th>
+            <th style="width:21%;">Menu Focus</th>
+            <th style="width:21%;">The Next Step Offer</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span style="font-weight:600; color:var(--bl);">Bel Lago</span><br><span style="font-size:10px; color:var(--mid);">The Lab</span></td>
+            <td>The winery — where the wine is made. Deep knowledge, no pressure. Overlooking Lake Leelanau.</td>
+            <td>"Want the quick version or the nerdy version?"</td>
+            <td>Guided flights + place-driven storytelling</td>
+            <td>Wine club allocation + "taste deeper next time"</td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:600; color:var(--fv);">French Valley</span><br><span style="font-size:10px; color:var(--mid);">The Backyard</span></td>
+            <td>Open-air backyard energy, room to roam, live music nights</td>
+            <td>"Are you in a wine mood, a beer mood, or 'surprise me'?"</td>
+            <td>Crowd-pleasers + small-batch beer/cider + simple choices</td>
+            <td>Event calendar sign-up + "here's what's next"</td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:600; color:var(--dark);">Dune Bird</span><br><span style="font-size:10px; color:var(--mid);">The Studio</span></td>
+            <td>Modern lounge — design details, two fireplaces, sunny patio</td>
+            <td>"What are you in the mood for — espresso, a glass, or a cocktail?"</td>
+            <td>Espresso + bubbles + cocktails + seasonal drops</td>
+            <td>Commerce7 drops list + "come in for the next release"</td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:600; color:var(--nf);">North Farm</span><br><span style="font-size:10px; color:var(--mid);">The Estate</span></td>
+            <td>Sip House wine bar on 180 acres of regenerative farmland</td>
+            <td>"Want to see where the grapes are grown before you taste?"</td>
+            <td>Estate wines from the source + bottle shop</td>
+            <td>Lodging booking + wine club + private event inquiry</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="padding:14px 16px; background:rgba(27,42,74,0.04); border-radius:4px; border-left:3px solid var(--navy);">
+        <div style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.12em; text-transform:uppercase; color:var(--navy); opacity:0.7; margin-bottom:4px;">The Lane A Rule</div>
+        <div style="font-family:'Playfair Display',serif; font-size:14px; font-weight:600; font-style:italic; color:var(--navy);">"We won't win by being interchangeable. Same Lane A — four completely different reasons to visit."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 3.3 LANE B ══ -->
+  <div class="section-header">
+    <div class="section-label">3.3</div>
+    <div class="section-title">Lane B — Relationships</div>
+  </div>
+  <p class="section-desc">Where loyalty lives. Lane B guests have gone beyond a single visit — they're club members, event regulars, lodging guests, or email subscribers. This is the portfolio's highest-value lane per customer.</p>
+
+  <div class="lane-block">
+    <div class="lane-block-header" style="background:#1B3A2A; color:#fff;">
+      <div class="lane-letter-badge" style="color:#8FC4BD;">B</div>
+      <div class="lane-header-text">
+        <div class="lane-name" style="color:#fff;">Relationships</div>
+        <div class="lane-tagline">Club members, event guests, lodging visitors, email subscribers. They came back — now we deepen the connection.</div>
+      </div>
+      <div class="lane-revenue-badge" style="background:rgba(143,196,189,0.15); color:#8FC4BD;">Recurring Revenue</div>
+    </div>
+
+    <div class="lane-block-body" style="background:#fff;">
+      <div class="lane-grid">
+        <div class="lane-card">
+          <div class="lane-card-label">Revenue Buckets</div>
+          <div class="lane-card-content">
+            <ul>
+              <li>Wine club shipments (cadence varies by brand)</li>
+              <li>Event ticket sales</li>
+              <li>Lodging bookings (North Farm Farmhouse, North Farm Granary, Dune Bird House)</li>
+              <li>Private tastings + experiences</li>
+              <li>Early access / allocation purchases</li>
+            </ul>
+          </div>
+        </div>
+        <div class="lane-card">
+          <div class="lane-card-label">Key Tactics</div>
+          <div class="lane-card-content">
+            <ul>
+              <li>Email automation — welcome, nurture, re-engage</li>
+              <li>Retargeting ads for past visitors</li>
+              <li>Club exclusivity perks + first access</li>
+              <li>Cross-property invitations</li>
+              <li>Seasonal programming + event calendar</li>
+            </ul>
+          </div>
+        </div>
+        <div class="lane-card">
+          <div class="lane-card-label">Platform by Brand</div>
+          <div class="lane-card-content">
+            <ul>
+              <li><strong>Bel Lago:</strong> Mailchimp + Vinoshipper</li>
+              <li><strong>French Valley:</strong> Mailchimp + Vinoshipper</li>
+              <li><strong>Dune Bird:</strong> Mailchimp + Commerce7</li>
+              <li><strong>North Farm:</strong> Mailchimp + VRBO + Airbnb + Tock</li>
+              <li><strong>Dune Bird House:</strong> VRBO + Airbnb</li>
+              <li><strong>LWE:</strong> Tock + Mailchimp</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="inline-label" style="margin-top:4px;">Lane B Targets — Annual</div>
+      <div class="metric-strip" style="margin-bottom:16px;">
+        <div class="metric-cell">
+          <div class="metric-value">200+</div>
+          <div class="metric-label">New Contacts/Mo</div>
+          <div class="metric-desc">Combined portfolio email capture</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-value">20%</div>
+          <div class="metric-label">Club Growth</div>
+          <div class="metric-desc">Combined membership increase by Q4</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-value">80%</div>
+          <div class="metric-label">Email Capture Rate</div>
+          <div class="metric-desc">At all four locations by Week 8</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-value">30%</div>
+          <div class="metric-label">Cross-Property</div>
+          <div class="metric-desc">Guests who visit 2+ brands</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-value">60%</div>
+          <div class="metric-label">Club Retention</div>
+          <div class="metric-desc">Year-over-year member renewal</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 3.4 LANE C ══ -->
+  <div class="section-header">
+    <div class="section-label">3.4</div>
+    <div class="section-title">Lane C — Offsite</div>
+  </div>
+  <p class="section-desc">The market beyond our doors. Lane C is where HEWL wines appear at restaurants, retail shops, and events guests already attend. Our best Lane B customers create Lane C demand when they bring a bottle to dinner and someone asks what it is.</p>
+
+  <div class="lane-block">
+    <div class="lane-block-header" style="background:#3E1E0E; color:#fff;">
+      <div class="lane-letter-badge" style="color:var(--db-acc);">C</div>
+      <div class="lane-header-text">
+        <div class="lane-name" style="color:#fff;">Offsite</div>
+        <div class="lane-tagline">Wholesale, distribution, restaurant placements, retail, and the Fennville presence. Where HEWL shows up when guests aren't looking for us — but find us anyway.</div>
+      </div>
+      <div class="lane-revenue-badge" style="background:rgba(212,152,42,0.15); color:var(--db-acc);">Wholesale Revenue</div>
+    </div>
+
+    <div class="lane-block-body" style="background:#fff;">
+      <div class="lane-grid">
+        <div class="lane-card">
+          <div class="lane-card-label">Revenue Buckets</div>
+          <div class="lane-card-content">
+            <ul>
+              <li>Restaurant by-the-glass + bottle placements</li>
+              <li>Retail shelf presence</li>
+              <li>Distribution partnerships</li>
+              <li>Fennville market strategy</li>
+              <li>Offsite tasting events + pop-ups</li>
+            </ul>
+          </div>
+        </div>
+        <div class="lane-card">
+          <div class="lane-card-label">Key Tactics</div>
+          <div class="lane-card-content">
+            <ul>
+              <li>Trade kit + winemaker story one-pagers</li>
+              <li>Winemaker dinners at key accounts</li>
+              <li>"Ask for us" cards in club shipments</li>
+              <li>In-store tastings + by-the-glass nights</li>
+              <li>Pull-through ad strategy (drive to accounts)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="lane-card">
+          <div class="lane-card-label">How Lane B Creates Lane C</div>
+          <div class="lane-card-content">Club members bring bottles to dinner. Guests ask restaurants to carry us. Those requests become placements. Placements become reorders. Seen = credible. Credible = chosen.</div>
+        </div>
+      </div>
+
+      <div style="padding:14px 16px; background:rgba(62,30,14,0.04); border-radius:4px; border-left:3px solid var(--db-acc); margin-top:4px;">
+        <div style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.12em; text-transform:uppercase; color:var(--mid); margin-bottom:4px;">Staff Line — Lane C Activation</div>
+        <div style="font-size:13px; font-style:italic; color:var(--dark);">"If your favorite spot doesn't carry us — ask. Those requests are how we get placed."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 3.5 LANE D ══ -->
+  <div class="section-header">
+    <div class="section-label">3.5</div>
+    <div class="section-title">Lane D — B2B</div>
+  </div>
+  <p class="section-desc">The highest-value lane per transaction. Lane D is built on credibility earned in Lanes A, B, and C. Custom crush, private label, grape contracts, and large partnership agreements require market presence and a proven production track record before they're possible.</p>
+
+  <div class="lane-block">
+    <div class="lane-block-header" style="background:#2A1E4A; color:#fff;">
+      <div class="lane-letter-badge" style="color:#B8956A;">D</div>
+      <div class="lane-header-text">
+        <div class="lane-name" style="color:#fff;">B2B</div>
+        <div class="lane-tagline">Custom crush, private label, grape contracts, large-scale partnerships. The credibility to land these deals is built in the lanes that come before.</div>
+      </div>
+      <div class="lane-revenue-badge" style="background:rgba(184,149,106,0.15); color:#B8956A;">Partnership Revenue</div>
+    </div>
+
+    <div class="lane-block-body" style="background:#fff;">
+      <div class="lane-grid">
+        <div class="lane-card">
+          <div class="lane-card-label">Revenue Buckets</div>
+          <div class="lane-card-content">
+            <ul>
+              <li>Custom crush agreements</li>
+              <li>Private label wine programs</li>
+              <li>Grape contracts</li>
+              <li>Corporate event + hospitality partnerships</li>
+              <li>Harvest planning + consulting</li>
+            </ul>
+          </div>
+        </div>
+        <div class="lane-card">
+          <div class="lane-card-label">Key Tactics</div>
+          <div class="lane-card-content">
+            <ul>
+              <li>B2B outreach campaign (Tier 4)</li>
+              <li>Production capability one-pager</li>
+              <li>Trade show presence</li>
+              <li>Harvest planning reminder outreach</li>
+              <li>Case studies from existing partners</li>
+            </ul>
+          </div>
+        </div>
+        <div class="lane-card">
+          <div class="lane-card-label">Activation Timing</div>
+          <div class="lane-card-content">Lane D tactics activate in Tier 4 (Week 27+). Attempting B2B outreach before brand clarity, production credibility, and offsite visibility are established reduces close rates significantly.</div>
+        </div>
+      </div>
+
+      <div style="padding:14px 16px; background:rgba(42,30,74,0.04); border-radius:4px; border-left:3px solid #2A1E4A; margin-top:4px;">
+        <div style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.12em; text-transform:uppercase; color:var(--mid); margin-bottom:4px;">The Lane D Principle</div>
+        <div style="font-size:13px; font-style:italic; color:var(--dark);">"Visibility + trust = larger deals. When we are seen consistently and deliver reliably, partners are comfortable signing bigger agreements."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 3.6 THE HANDOFFS ══ -->
+  <div class="section-header">
+    <div class="section-label">3.6</div>
+    <div class="section-title">The Lane Handoffs</div>
+  </div>
+  <p class="section-desc">Each lane transition is a deliberate moment — something staff say or do, or a system that fires automatically. The handoffs are where the flywheel either gains momentum or stalls.</p>
+
+  <!-- A → B -->
+  <div style="margin-bottom:12px;">
+    <div style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.15em; text-transform:uppercase; color:var(--teal); margin-bottom:12px;">Handoff 1 — Lane A → Lane B</div>
+  </div>
+  <div class="handoff-row">
+    <div class="handoff-from" style="background:rgba(27,42,74,0.06); border:1px solid rgba(27,42,74,0.1);">
+      <div class="handoff-label">From Lane A</div>
+      <div class="handoff-title">First visit complete. Purchase made.</div>
+      <div class="handoff-body">Guest has tasted, bought a bottle, and had a good experience. The visit is wrapping up. This is the moment that determines if they ever return.</div>
+    </div>
+    <div class="handoff-arrow">→</div>
+    <div class="handoff-to" style="background:rgba(27,58,42,0.06); border:1px solid rgba(27,58,42,0.1);">
+      <div class="handoff-label">Into Lane B</div>
+      <div class="handoff-title">Three things before they leave.</div>
+      <div class="handoff-body"><strong>1. Invite a next step out loud</strong> — "Before you go, want to know what's coming up next?"<br><strong>2. Capture contact info</strong> — QR code or quick signup, framed as convenience.<br><strong>3. Name one specific Lane B offer</strong> — club, event, lodging — based on what they ordered.</div>
+    </div>
+  </div>
+
+  <div class="script-block">
+    <div class="script-label">Staff Scripts — Lane A → B Handoff (choose one based on guest behavior)</div>
+    <div class="script-line">"You're clearly into __ — our club is the easiest way to get first access and skip the wait."
+      <div class="script-context">Use when: guest orders multiple bottles or asks about a specific variety</div>
+    </div>
+    <div class="script-line">"If you ever want to stay on-property, we have North Farm and the Dune Bird House — both open up fast. Want us to add you to the bookings list?"
+      <div class="script-context">Use when: guest mentions they drove a long way or wants to come back</div>
+    </div>
+    <div class="script-line">"We have live music across our properties — want us to send you the schedule?"
+      <div class="script-context">Use at: any location — music programming runs across the portfolio, not just French Valley</div>
+    </div>
+    <div class="script-line">"One guest = one clear next step. Don't offer everything. Offer the one thing that fits."
+      <div class="script-context">The rule for staff — specificity converts, lists don't</div>
+    </div>
+  </div>
+
+  <!-- B → C -->
+  <div style="margin-bottom:12px;">
+    <div style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.15em; text-transform:uppercase; color:var(--teal); margin-bottom:12px;">Handoff 2 — Lane B → Lane C</div>
+  </div>
+  <div class="handoff-row">
+    <div class="handoff-from" style="background:rgba(27,58,42,0.06); border:1px solid rgba(27,58,42,0.1);">
+      <div class="handoff-label">From Lane B</div>
+      <div class="handoff-title">Loyal guest. Repeat buyer. Club member.</div>
+      <div class="handoff-body">This guest knows us, trusts us, and tells people about us. They are the single most powerful marketing asset we have — they just don't know it yet.</div>
+    </div>
+    <div class="handoff-arrow">→</div>
+    <div class="handoff-to" style="background:rgba(62,30,14,0.05); border:1px solid rgba(62,30,14,0.1);">
+      <div class="handoff-label">Into Lane C</div>
+      <div class="handoff-title">Give them the story, the bottle, and the ask.</div>
+      <div class="handoff-body">Push 1–2 signature bottles with a clear dinner-table use case. Include an "ask for us" card in club shipments. Invite them to offsite events where they become visible advocates for the brand.</div>
+    </div>
+  </div>
+
+  <!-- C → D -->
+  <div style="margin-bottom:12px;">
+    <div style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.15em; text-transform:uppercase; color:var(--teal); margin-bottom:12px;">Handoff 3 — Lane C → Lane D</div>
+  </div>
+  <div class="handoff-row" style="margin-bottom:48px;">
+    <div class="handoff-from" style="background:rgba(62,30,14,0.05); border:1px solid rgba(62,30,14,0.1);">
+      <div class="handoff-label">From Lane C</div>
+      <div class="handoff-title">Visible. On menus. Consistently reordered.</div>
+      <div class="handoff-body">HEWL wines are on restaurant lists, on retail shelves, and being talked about by accounts who trust the quality and reliability of our production.</div>
+    </div>
+    <div class="handoff-arrow">→</div>
+    <div class="handoff-to" style="background:rgba(42,30,74,0.05); border:1px solid rgba(42,30,74,0.1);">
+      <div class="handoff-label">Into Lane D</div>
+      <div class="handoff-title">Credibility unlocks bigger deals.</div>
+      <div class="handoff-body">Market visibility + consistent fulfillment + professional execution = partners willing to sign custom crush, private label, and grape contracts. This transition cannot be forced — it is earned.</div>
+    </div>
+  </div>
+
+  <!-- ══ 3.7 THE WEEKLY SCOREBOARD ══ -->
+  <div class="section-header">
+    <div class="section-label">3.7</div>
+    <div class="section-title">The Weekly Scoreboard</div>
+  </div>
+  <p class="section-desc">Five numbers. Reviewed every Friday. These metrics are lane indicators — they tell us whether the flywheel is turning or stalling, and where to focus the following week.</p>
+
+  <div class="metric-strip" style="margin-bottom:16px;">
+    <div class="metric-cell">
+      <div class="metric-label">Avg Check</div>
+      <div class="metric-value" style="font-size:20px; color:var(--teal);">$/guest</div>
+      <div class="metric-desc">Lane A health. Rising = upsell working. Flat = staff scripting gap.</div>
+    </div>
+    <div class="metric-cell">
+      <div class="metric-label">New Contacts</div>
+      <div class="metric-value" style="font-size:20px; color:var(--teal);">#/week</div>
+      <div class="metric-desc">A→B pipeline. Are we capturing? If not, the flywheel stalls here.</div>
+    </div>
+    <div class="metric-cell">
+      <div class="metric-label">Club Joins</div>
+      <div class="metric-value" style="font-size:20px; color:var(--teal);">#/week</div>
+      <div class="metric-desc">Lane B conversion. The most valuable Lane A→B move we can make.</div>
+    </div>
+    <div class="metric-cell">
+      <div class="metric-label">Next-Steps</div>
+      <div class="metric-value" style="font-size:20px; color:var(--teal);">#/week</div>
+      <div class="metric-desc">Invitations extended by staff. Did every guest leave with a reason to return?</div>
+    </div>
+    <div class="metric-cell">
+      <div class="metric-label">Sister Referrals</div>
+      <div class="metric-value" style="font-size:20px; color:var(--teal);">#/week</div>
+      <div class="metric-desc">Cross-property sends. The Loop in action — are the brands feeding each other?</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">The Lane System in One Sentence</div>
+    <div class="callout-title">Every visit should end with a next step. Every relationship should create offsite pull. Every offsite win builds the credibility for the deal that comes after.</div>
+    <div class="callout-text">Lanes A through D are not sequential for the whole business — they run simultaneously. But individual guests move through them in order. The job of the marketing plan is to build systems that make each transition feel natural, not forced. A guest who completes the full progression from a first tasting to a club membership to a sister-property visit to a referral is worth more than ten one-time visitors. Build for that guest.</div>
+  </div>
+
+</div><!-- /body -->
+
+<!-- ── FOOTER ── -->
+<div class="footer">
+  <div class="footer-left">Harmony Estate Wineries of Leelanau · Section 3: The Four Lanes · 2026</div>
+  <div class="footer-right">Confidential · leelanauwineexperiences.com</div>
+</div>
+
+</body>
+</html>
